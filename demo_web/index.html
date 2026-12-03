@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan insiden | OSSA</title>
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #f1f4f1;
+  --paper: #fff;
+  --ink: #1e2a27;
+  --muted: #4e625a;
+  --line: #cbd6d0;
+  --accent: #185747;
+  --tint: #e4f1eb;
+  --danger: #95322d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--accent); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.05; }
+h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.015em; }
+h3 { font-size: 1.16rem; line-height: 1.25; overflow-wrap: anywhere; }
+main, .bar { width: min(64rem, calc(100% - 3rem)); margin-inline: auto; }
+main { padding-block: clamp(2rem, 6vw, 4rem); }
+.top { border-top: 4px solid var(--accent); background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: clamp(1rem, 4vw, 2.5rem); min-height: 4rem; }
+.brand { color: var(--accent); font-size: 1.38rem; font-weight: 850; letter-spacing: -.075em; text-decoration: none; }
+.nav { display: flex; align-items: stretch; gap: .2rem; align-self: stretch; }
+.nav a { display: grid; place-content: center; padding-inline: .65rem; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.account { margin-left: auto; display: flex; gap: .65rem; align-items: center; }
+.account span { color: var(--muted); font-size: .85rem; }
+.intro { margin-bottom: 1.75rem; }
+.intro p { margin-top: .65rem; color: var(--muted); max-width: 48ch; }
+.surface { background: var(--paper); border: 1px solid var(--line); border-radius: .35rem; }
+.portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 44rem; gap: .75rem; }
+.portal-grid a { display: grid; gap: .35rem; padding: 1.25rem; text-decoration: none; border-top: 3px solid var(--accent); }
+.portal-grid a:hover { background: var(--tint); }
+.portal-grid span { color: var(--muted); }
+#login, #create { max-width: 34rem; padding: clamp(1.15rem, 4vw, 2rem); }
+#login { max-width: 27rem; }
+.form-title { margin-bottom: 1.25rem; }
+.form-title p { color: var(--muted); margin-top: .4rem; font-size: .92rem; }
+label { display: grid; gap: .35rem; font-weight: 600; font-size: .9rem; margin-bottom: 1rem; }
+input, select, textarea, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: .25rem; background: var(--paper); min-height: 2.65rem; }
+input, select, textarea { width: 100%; min-width: 0; padding: .55rem .7rem; font-weight: 400; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+textarea { resize: vertical; min-height: 7.25rem; }
+button { cursor: pointer; padding: .5rem .8rem; font-size: .9rem; font-weight: 650; }
+button:hover { border-color: var(--accent); background: var(--tint); }
+.primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.primary:hover { background: #104337; }
+.danger { color: var(--danger); }
+.danger:hover { color: var(--danger); background: #f9eceb; border-color: var(--danger); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: wait; }
+.actions, .queue-title { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.queue-title { justify-content: space-between; margin-bottom: .7rem; }
+#message:empty { margin: 0; }
+#message:not(:empty) { max-width: 49rem; background: var(--tint); border-left: 3px solid var(--accent); padding: .65rem .85rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+#message[data-error="true"] { background: #f9eceb; border-color: var(--danger); }
+#items { background: var(--paper); border: 1px solid var(--line); border-radius: .35rem; }
+#items > p, article { padding: clamp(1rem, 3vw, 1.5rem); }
+article + article { border-top: 1px solid var(--line); }
+.incident-title { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+.status { padding: .15rem .5rem; white-space: nowrap; width: max-content; border-radius: .2rem; background: var(--tint); color: var(--accent); font-size: .8rem; font-weight: 650; }
+.incident-description { margin-top: .5rem; max-width: 70ch; overflow-wrap: anywhere; }
+.details { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem 1rem; margin-top: 1rem; }
+.details dt { color: var(--muted); font-size: .8rem; }
+.details dd { margin-top: .15rem; overflow-wrap: anywhere; font-size: .92rem; }
+.record-id { color: var(--muted); margin-top: .75rem; font-size: .8rem; overflow-wrap: anywhere; }
+.triage { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.triage-grid { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: .75rem; }
+@media (max-width: 38rem) {
+  main, .bar { width: calc(100% - 2rem); }
+  .bar { gap: .55rem; }
+  .nav a { padding-inline: .45rem; }
+  .account span { display: none; }
+  .portal-grid, .triage-grid { grid-template-columns: 1fr; }
+  .triage-grid { gap: 0; }
+  .details { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 23rem) {
+  .bar { flex-wrap: wrap; padding-block: .5rem; }
+  .incident-title { flex-direction: column; }
+}
+.attachment-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: 30rem; margin-top: .75rem; }
+.attachment-actions { margin-top: .75rem; }
+</style>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Beranda OSSA">OSSA</a>
+    <nav class="nav" aria-label="Portal">
+      <a href="/lapor">Pelapor</a>
+      <a href="/tim-it">Tim IT</a>
+    </nav>
+    <div class="account" id="account" hidden>
+      <span id="account-name"></span>
+      <button id="logout">Keluar</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <h1 id="page-title">Catatan insiden keamanan</h1>
+    <p id="page-description">Pilih portal untuk melaporkan atau menangani insiden.</p>
+  </div>
+  <p id="message" role="status"></p>
+  <section id="portals" class="portal-grid" hidden aria-label="Pilih portal">
+    <a class="surface" href="/lapor"><strong>Portal pelapor</strong><span>Kirim laporan dan dapatkan nomor referensi.</span></a>
+    <a class="surface" href="/tim-it"><strong>Portal tim IT</strong><span>Tinjau laporan dan perbarui penanganannya.</span></a>
+  </section>
+  <form id="login" class="surface" hidden>
+    <div class="form-title"><h2 id="login-title">Masuk</h2></div>
+    <label>Nama pengguna<input name="username" required maxlength="80" autocomplete="username"></label>
+    <label>Kata sandi<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="primary">Masuk</button>
+  </form>
+  <div id="workspace" hidden>
+    <section id="queue" hidden aria-labelledby="incidents-title">
+      <div class="queue-title"><h2 id="incidents-title">Daftar insiden</h2><button id="refresh">Muat ulang</button></div>
+      <div id="items"></div>
+    </section>
+    <form id="create" class="surface" hidden>
+      <div class="form-title">
+        <h2>Detail laporan</h2>
+        <p>Gunakan data fiktif untuk uji coba.</p>
+      </div>
+      <label>Judul<input name="title" required maxlength="120"></label>
+      <label>Deskripsi<textarea name="description" required maxlength="600"></textarea></label>
+      <label>Kategori<select name="category"><option value="phishing">Phishing</option><option value="suspicious_login">Login mencurigakan</option><option value="malware">Malware</option><option value="data_exposure">Paparan data</option><option value="other">Lainnya</option></select></label>
+      <label id="attachment-field" hidden>Screenshot (opsional)
+        <input id="screenshot" type="file" accept="image/png,image/jpeg" aria-describedby="attachment-hint">
+        <small id="attachment-hint">PNG atau JPEG, maksimal 5 MB.</small>
+      </label>
+      <button class="primary">Buat laporan</button>
+    </form>
+    <button type="button" id="retry-upload" hidden>Coba unggah screenshot lagi</button>
+  </div>
+</main>
+<script>
+const byId = (id) => document.getElementById(id);
+const message = byId("message");
+const login = byId("login");
+const workspace = byId("workspace");
+const logout = byId("logout");
+const items = byId("items");
+const screenshot = byId("screenshot");
+const retryUpload = byId("retry-upload");
+let attachmentsEnabled = false;
+let pendingAttachment = null;
+const portal = location.pathname;
+const role = {"/lapor":"reporter", "/tim-it":"it"}[portal];
+const statuses = {new:"Baru", investigating:"Diselidiki", resolved:"Selesai"};
+const severities = {unassessed:"Belum dinilai", low:"Rendah", medium:"Sedang", high:"Tinggi"};
+const departments = {finance:"Finance", hr:"HR", it:"IT", operations:"Operations"};
+const categories = {
+  phishing:"Phishing", suspicious_login:"Login mencurigakan", malware:"Malware",
+  data_exposure:"Paparan data", other:"Lainnya",
+};
+const portalCopy = {
+  reporter: {title:"Lapor insiden", description:"Kirim laporan keamanan ke tim IT."},
+  it: {title:"Antrean insiden", description:"Tinjau laporan dan perbarui penanganannya."},
+};
+
+function notice(text = "", error = false) {
+  message.textContent = text;
+  message.dataset.error = String(error);
+}
+
+function showWorkspace(open) {
+  workspace.hidden = !open;
+  byId("account").hidden = !open;
+  login.hidden = open;
+  byId("queue").hidden = !open || role !== "it";
+  byId("create").hidden = !open || role !== "reporter";
+  if (!open) {
+    items.replaceChildren();
+    byId("create").reset();
+    pendingAttachment = null;
+    retryUpload.hidden = true;
+    byId("account-name").textContent = "";
+    byId("page-description").textContent = portalCopy[role].description;
+  }
+}
+
+async function api(path, method = "GET", body) {
+  const result = await fetch(path, {
+    method, headers: body ? {"Content-Type":"application/json"} : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (result.status === 204) return;
+  const data = await result.json();
+  if (!result.ok) {
+    if (result.status === 401) showWorkspace(false);
+    const failure = new Error(data.error);
+    failure.status = result.status;
+    throw failure;
+  }
+  return data;
+}
+
+function button(label, action, cancel) {
+  const entry = document.createElement("button");
+  entry.type = "button";
+  entry.textContent = label;
+  entry.onclick = () => { if (!cancel || cancel()) perform(entry, action); };
+  return entry;
+}
+
+async function perform(control, action) {
+  control.disabled = true;
+  notice();
+  try { await action(); }
+  catch (error) { notice(error.message || "Coba lagi.", true); }
+  finally { control.disabled = false; }
+}
+
+function line(parent, tag, content) {
+  const entry = document.createElement(tag);
+  entry.textContent = content;
+  parent.append(entry);
+  return entry;
+}
+
+function selectField(form, label, name, options, selected) {
+  const group = line(form, "label", label);
+  const field = document.createElement("select");
+  field.name = name;
+  for (const [value, title] of options) {
+    const option = line(field, "option", title);
+    option.value = value;
+  }
+  field.value = selected;
+  group.append(field);
+}
+
+function triageForm(entry, item, path) {
+  const form = document.createElement("form");
+  form.className = "triage";
+  const fields = document.createElement("div");
+  fields.className = "triage-grid";
+  const next = {new:"investigating", investigating:"resolved"}[item.status];
+  const options = [item.status, ...(next ? [next] : [])].map(status => [status, statuses[status]]);
+  selectField(fields, "Status", "status", options, item.status);
+  selectField(fields, "Tingkat keparahan", "severity", Object.entries(severities), item.severity);
+  const assignee = document.createElement("input");
+  assignee.name = "assignee";
+  assignee.maxLength = 120;
+  assignee.value = item.assignee || "";
+  line(fields, "label", "Penanggung jawab").append(assignee);
+  const controls = document.createElement("div");
+  controls.className = "actions";
+  line(controls, "button", "Simpan triase").className = "primary";
+  const remove = button("Hapus laporan uji", async () => {
+    await api(path, "DELETE");
+    await refresh();
+    notice("Insiden dihapus.");
+  }, () => confirm("Hapus laporan \"" + item.title + "\" (" + item.id + ")?"));
+  remove.className = "danger";
+  controls.append(remove);
+  form.append(fields, controls);
+  form.onsubmit = event => {
+    event.preventDefault();
+    perform(event.submitter, async () => {
+      const data = Object.fromEntries(new FormData(form));
+      if (data.severity === "unassessed") delete data.severity;
+      data.assignee = data.assignee.trim() || null;
+      await api(path, "PATCH", data);
+      await refresh();
+      notice("Triase tersimpan.");
+    });
+  };
+  entry.append(form);
+}
+
+function attachmentViewer(entry, path) {
+  const actions = document.createElement("div");
+  actions.className = "attachment-actions";
+  const image = document.createElement("img");
+  image.alt = "Screenshot yang dilampirkan pelapor";
+  image.className = "attachment-preview";
+  image.referrerPolicy = "no-referrer";
+  image.hidden = true;
+  const toggle = button("Lihat screenshot", async () => {
+    if (!image.hidden) {
+      image.hidden = true;
+      image.removeAttribute("src");
+      toggle.textContent = "Lihat screenshot";
+      return;
+    }
+    const {url} = await api(path + "/attachment/preview");
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error("Screenshot belum bisa dibuka. Coba lagi."));
+      image.src = url;
+    });
+    image.hidden = false;
+    toggle.textContent = "Tutup screenshot";
+  });
+  actions.append(toggle, image);
+  entry.append(actions);
+}
+
+function render(list) {
+  items.replaceChildren();
+  if (!list.length) line(items, "p", "Belum ada insiden.");
+  for (const item of list) {
+    const entry = document.createElement("article");
+    entry.dataset.incidentId = item.id;
+    const heading = document.createElement("div");
+    heading.className = "incident-title";
+    line(heading, "h3", item.title);
+    line(heading, "span", statuses[item.status] || item.status).className = "status";
+    entry.append(heading);
+    line(entry, "p", item.description).className = "incident-description";
+    const details = document.createElement("dl");
+    details.className = "details";
+    for (const [label, value] of [
+      ["Departemen", departments[item.department] || item.department],
+      ["Kategori", categories[item.category] || item.category],
+      ["Tingkat keparahan", severities[item.severity] || item.severity],
+      ["Pelapor", item.reportedBy],
+      ["Penanggung jawab", item.assignee],
+    ]) {
+      if (!value) continue;
+      const detail = document.createElement("div");
+      line(detail, "dt", label);
+      line(detail, "dd", value);
+      details.append(detail);
+    }
+    entry.append(details);
+    line(entry, "p", "Referensi " + item.id).className = "record-id";
+    const path = "/api/incidents/" + encodeURIComponent(item.id);
+    if (attachmentsEnabled && item.reportedBy) attachmentViewer(entry, path);
+    if (item.editable) triageForm(entry, item, path);
+    items.append(entry);
+  }
+}
+
+async function refresh() {
+  render((await api("/api/incidents")).items);
+}
+
+async function openPortal() {
+  const user = await api("/session");
+  if (user.role !== role) {
+    showWorkspace(false);
+    return;
+  }
+  attachmentsEnabled = Boolean(user.attachments);
+  byId("attachment-field").hidden = !attachmentsEnabled;
+  showWorkspace(true);
+  byId("account-name").textContent = user.username;
+  if (role === "it") await refresh();
+  else {
+    byId("page-description").textContent = "Laporan dari " +
+      (departments[user.department] || user.department) + " akan dikirim ke tim IT.";
+  }
+}
+
+login.onsubmit = (event) => {
+  event.preventDefault();
+  perform(event.submitter, async () => {
+    await api(portal + "/login", "POST", Object.fromEntries(new FormData(login)));
+    login.reset();
+    await openPortal();
+  });
+};
+async function uploadPending() {
+  const pending = pendingAttachment;
+  const path = "/api/incidents/" + encodeURIComponent(pending.id) + "/attachment/";
+  retryUpload.hidden = true;
+  try {
+    if (!pending.ticket) {
+      const signed = await api(path + "upload", "POST", {type:pending.file.type, size:pending.file.size});
+      const body = new FormData();
+      for (const [key, value] of Object.entries(signed.fields)) body.append(key, value);
+      body.append("file", pending.file);
+      const uploaded = await fetch(signed.url, {method:"POST", body, credentials:"omit", redirect:"error"});
+      if (!uploaded.ok) throw new Error("Gagal mengunggah screenshot.");
+      pending.ticket = signed.ticket;
+    }
+    await api(path + "complete", "POST", {ticket:pending.ticket});
+  } catch (error) {
+    if (pendingAttachment === pending) {
+      if (error.status === 410) pending.ticket = null;
+      retryUpload.hidden = false;
+    }
+    throw new Error("Laporan " + pending.id + " tersimpan. " + error.message + " Kamu bisa coba unggah lagi.");
+  }
+  pendingAttachment = null;
+  notice("Laporan dan screenshot tersimpan. Nomor referensi " + pending.id);
+}
+
+retryUpload.onclick = (event) => perform(event.currentTarget, uploadPending);
+byId("create").onsubmit = (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  perform(event.submitter, async () => {
+    const file = attachmentsEnabled ? screenshot.files[0] : undefined;
+    if (file && (!["image/png", "image/jpeg"].includes(file.type) || file.size < 1 || file.size > 5 * 1024 * 1024)) {
+      throw new Error("Pilih PNG atau JPEG dengan ukuran maksimal 5 MB.");
+    }
+    const receipt = await api("/api/incidents", "POST", Object.fromEntries(new FormData(form)));
+    form.reset();
+    pendingAttachment = file ? {id:receipt.id, file, ticket:null} : null;
+    retryUpload.hidden = true;
+    if (file) {
+      notice("Laporan tersimpan. Mengunggah screenshot…");
+      await uploadPending();
+    } else notice("Laporan tersimpan. Nomor referensi " + receipt.id);
+  });
+};
+byId("refresh").onclick = (event) => perform(event.currentTarget, refresh);
+logout.onclick = (event) => perform(event.currentTarget, async () => {
+  await api("/logout", "POST");
+  showWorkspace(false);
+});
+if (role) {
+  byId("page-title").textContent = portalCopy[role].title;
+  byId("page-description").textContent = portalCopy[role].description;
+  byId("login-title").textContent = role === "it" ? "Masuk sebagai tim IT" : "Masuk sebagai pelapor";
+  document.querySelector('.nav a[href="' + portal + '"]').setAttribute("aria-current", "page");
+  openPortal().catch((error) => {
+    if (login.hidden) {
+      showWorkspace(false);
+      notice(error.message, true);
+    }
+  });
+} else {
+  byId("portals").hidden = false;
+}
+</script>
+</html>
