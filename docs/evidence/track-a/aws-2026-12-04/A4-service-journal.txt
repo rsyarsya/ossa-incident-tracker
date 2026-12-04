@@ -1,0 +1,85 @@
+2026-12-04T08:59:31+0000 ip-10-88-1-22.ec2.internal systemd[1]: Started ossa-track-a.service - OSSA Track A task API.
+2026-12-04T08:59:31+0000 ip-10-88-1-22.ec2.internal gunicorn[22571]: [2026-12-04 08:59:31 +0000] [22571] [INFO] Starting gunicorn 27.0.1
+2026-12-04T08:59:31+0000 ip-10-88-1-22.ec2.internal gunicorn[22571]: [2026-12-04 08:59:31 +0000] [22571] [INFO] Listening at: http://127.0.0.1:8000 (22571)
+2026-12-04T08:59:31+0000 ip-10-88-1-22.ec2.internal gunicorn[22571]: [2026-12-04 08:59:31 +0000] [22571] [INFO] Using worker: sync
+2026-12-04T08:59:31+0000 ip-10-88-1-22.ec2.internal gunicorn[22754]: [2026-12-04 08:59:31 +0000] [22754] [INFO] Booting worker with pid: 22754
+2026-12-04T08:59:31+0000 ip-10-88-1-22.ec2.internal gunicorn[22869]: [2026-12-04 08:59:31 +0000] [22869] [INFO] Booting worker with pid: 22869
+2026-12-04T08:59:32+0000 ip-10-88-1-22.ec2.internal gunicorn[22571]: [2026-12-04 08:59:32 +0000] [22571] [ERROR] Control server error: [Errno 13] Permission denied: '/home/ossa-track-a'
+2026-12-04T08:59:33+0000 ip-10-88-1-22.ec2.internal gunicorn[22571]: [2026-12-04 08:59:33 +0000] [22571] [INFO] Handling signal: term
+2026-12-04T08:59:33+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopping ossa-track-a.service - OSSA Track A task API...
+2026-12-04T08:59:33+0000 ip-10-88-1-22.ec2.internal gunicorn[22754]: [2026-12-04 08:59:33 +0000] [22754] [INFO] Worker exiting (pid: 22754)
+2026-12-04T08:59:33+0000 ip-10-88-1-22.ec2.internal gunicorn[22869]: [2026-12-04 08:59:33 +0000] [22869] [INFO] Worker exiting (pid: 22869)
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[22571]: [2026-12-04 08:59:34 +0000] [22571] [INFO] Shutting down: Master
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Deactivated successfully.
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopped ossa-track-a.service - OSSA Track A task API.
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal systemd[1]: Started ossa-track-a.service - OSSA Track A task API.
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:34 +0000] [25062] [INFO] Starting gunicorn 27.0.1
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:34 +0000] [25062] [INFO] Listening at: http://127.0.0.1:8000 (25062)
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:34 +0000] [25062] [INFO] Using worker: sync
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[25235]: [2026-12-04 08:59:34 +0000] [25235] [INFO] Booting worker with pid: 25235
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[25301]: [2026-12-04 08:59:34 +0000] [25301] [INFO] Booting worker with pid: 25301
+2026-12-04T08:59:34+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:34 +0000] [25062] [ERROR] Control server error: [Errno 13] Permission denied: '/home/ossa-track-a'
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[25235]: [2026-12-04 08:59:37 +0000] [25235] [INFO] Worker exiting (pid: 25235)
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:37 +0000] [25062] [INFO] Handling signal: term
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[25301]: [2026-12-04 08:59:37 +0000] [25301] [INFO] Worker exiting (pid: 25301)
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopping ossa-track-a.service - OSSA Track A task API...
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:37 +0000] [25062] [INFO] Worker (pid:25301) was sent SIGTERM!
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[25062]: [2026-12-04 08:59:37 +0000] [25062] [INFO] Shutting down: Master
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Deactivated successfully.
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopped ossa-track-a.service - OSSA Track A task API.
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal systemd[1]: Started ossa-track-a.service - OSSA Track A task API.
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 08:59:37 +0000] [26258] [INFO] Starting gunicorn 27.0.1
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 08:59:37 +0000] [26258] [INFO] Listening at: http://127.0.0.1:8000 (26258)
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 08:59:37 +0000] [26258] [INFO] Using worker: sync
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[26259]: [2026-12-04 08:59:37 +0000] [26259] [INFO] Booting worker with pid: 26259
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[26260]: [2026-12-04 08:59:37 +0000] [26260] [INFO] Booting worker with pid: 26260
+2026-12-04T08:59:37+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 08:59:37 +0000] [26258] [ERROR] Control server error: [Errno 13] Permission denied: '/home/ossa-track-a'
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 09:05:45 +0000] [26258] [INFO] Handling signal: term
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26260]: [2026-12-04 09:05:45 +0000] [26260] [INFO] Worker exiting (pid: 26260)
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26259]: [2026-12-04 09:05:45 +0000] [26259] [INFO] Worker exiting (pid: 26259)
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopping ossa-track-a.service - OSSA Track A task API...
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 09:05:45 +0000] [26258] [INFO] Worker (pid:26260) was sent SIGTERM!
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26258]: [2026-12-04 09:05:45 +0000] [26258] [INFO] Shutting down: Master
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Deactivated successfully.
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopped ossa-track-a.service - OSSA Track A task API.
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal systemd[1]: Started ossa-track-a.service - OSSA Track A task API.
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:05:45 +0000] [26675] [INFO] Starting gunicorn 27.0.1
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:05:45 +0000] [26675] [INFO] Listening at: http://10.88.1.22:8000 (26675)
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:05:45 +0000] [26675] [INFO] Using worker: sync
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26676]: [2026-12-04 09:05:45 +0000] [26676] [INFO] Booting worker with pid: 26676
+2026-12-04T09:05:45+0000 ip-10-88-1-22.ec2.internal gunicorn[26677]: [2026-12-04 09:05:45 +0000] [26677] [INFO] Booting worker with pid: 26677
+2026-12-04T09:05:46+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:05:46 +0000] [26675] [ERROR] Control server error: [Errno 13] Permission denied: '/home/ossa-track-a'
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:13:12 +0000] [26675] [INFO] Handling signal: term
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal gunicorn[26677]: [2026-12-04 09:13:12 +0000] [26677] [INFO] Worker exiting (pid: 26677)
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopping ossa-track-a.service - OSSA Track A task API...
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal gunicorn[26676]: [2026-12-04 09:13:12 +0000] [26676] [INFO] Worker exiting (pid: 26676)
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:13:12 +0000] [26675] [INFO] Worker (pid:26677) was sent SIGTERM!
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal gunicorn[26675]: [2026-12-04 09:13:12 +0000] [26675] [INFO] Shutting down: Master
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Deactivated successfully.
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopped ossa-track-a.service - OSSA Track A task API.
+2026-12-04T09:13:12+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Consumed 1.131s CPU time.
+-- Boot b919161a79084b118a50652d8bd550ef --
+2026-12-04T09:13:32+0000 ip-10-88-1-22.ec2.internal systemd[1]: Started ossa-track-a.service - OSSA Track A task API.
+2026-12-04T09:13:33+0000 ip-10-88-1-22.ec2.internal gunicorn[1888]: [2026-12-04 09:13:33 +0000] [1888] [INFO] Starting gunicorn 27.0.1
+2026-12-04T09:13:33+0000 ip-10-88-1-22.ec2.internal gunicorn[1888]: [2026-12-04 09:13:33 +0000] [1888] [INFO] Listening at: http://10.88.1.22:8000 (1888)
+2026-12-04T09:13:33+0000 ip-10-88-1-22.ec2.internal gunicorn[1888]: [2026-12-04 09:13:33 +0000] [1888] [INFO] Using worker: sync
+2026-12-04T09:13:33+0000 ip-10-88-1-22.ec2.internal gunicorn[1926]: [2026-12-04 09:13:33 +0000] [1926] [INFO] Booting worker with pid: 1926
+2026-12-04T09:13:33+0000 ip-10-88-1-22.ec2.internal gunicorn[1930]: [2026-12-04 09:13:33 +0000] [1930] [INFO] Booting worker with pid: 1930
+2026-12-04T09:13:33+0000 ip-10-88-1-22.ec2.internal gunicorn[1888]: [2026-12-04 09:13:33 +0000] [1888] [ERROR] Control server error: [Errno 13] Permission denied: '/home/ossa-track-a'
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal gunicorn[1926]: [2026-12-04 09:13:47 +0000] [1926] [INFO] Worker exiting (pid: 1926)
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopping ossa-track-a.service - OSSA Track A task API...
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal gunicorn[1888]: [2026-12-04 09:13:47 +0000] [1888] [INFO] Handling signal: term
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal gunicorn[1930]: [2026-12-04 09:13:47 +0000] [1930] [INFO] Worker exiting (pid: 1930)
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal gunicorn[1888]: [2026-12-04 09:13:47 +0000] [1888] [INFO] Shutting down: Master
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Deactivated successfully.
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal systemd[1]: Stopped ossa-track-a.service - OSSA Track A task API.
+2026-12-04T09:13:47+0000 ip-10-88-1-22.ec2.internal systemd[1]: ossa-track-a.service: Consumed 1.207s CPU time.
+2026-12-04T09:13:53+0000 ip-10-88-1-22.ec2.internal systemd[1]: Started ossa-track-a.service - OSSA Track A task API.
+2026-12-04T09:13:53+0000 ip-10-88-1-22.ec2.internal gunicorn[2056]: [2026-12-04 09:13:53 +0000] [2056] [INFO] Starting gunicorn 27.0.1
+2026-12-04T09:13:53+0000 ip-10-88-1-22.ec2.internal gunicorn[2056]: [2026-12-04 09:13:53 +0000] [2056] [INFO] Listening at: http://10.88.1.22:8000 (2056)
+2026-12-04T09:13:53+0000 ip-10-88-1-22.ec2.internal gunicorn[2056]: [2026-12-04 09:13:53 +0000] [2056] [INFO] Using worker: sync
+2026-12-04T09:13:53+0000 ip-10-88-1-22.ec2.internal gunicorn[2058]: [2026-12-04 09:13:53 +0000] [2058] [INFO] Booting worker with pid: 2058
+2026-12-04T09:13:53+0000 ip-10-88-1-22.ec2.internal gunicorn[2059]: [2026-12-04 09:13:53 +0000] [2059] [INFO] Booting worker with pid: 2059
+2026-12-04T09:13:54+0000 ip-10-88-1-22.ec2.internal gunicorn[2056]: [2026-12-04 09:13:54 +0000] [2056] [ERROR] Control server error: [Errno 13] Permission denied: '/home/ossa-track-a'
+2026-12-04T09:14:09+0000 ip-10-88-1-22.ec2.internal gunicorn[2058]: [2026-12-04 09:14:09,879] WARNING in app: MySQL operation failed (code 2003)
+2026-12-04T09:14:13+0000 ip-10-88-1-22.ec2.internal gunicorn[2059]: [2026-12-04 09:14:13,387] WARNING in app: MySQL operation failed (code 2003)

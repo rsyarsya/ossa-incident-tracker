@@ -1,0 +1,10 @@
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /lapor/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /api/incidents expected=201 observed=201
+PATCH /api/incidents/9cbf90ca-d91f-4026-8190-07e6e95cbae2 expected=200 observed=200
+POST /api/incidents/9cbf90ca-d91f-4026-8190-07e6e95cbae2/tasks expected=201 observed=201
+GET /api/incidents/9cbf90ca-d91f-4026-8190-07e6e95cbae2/tasks?view=active expected=200 observed=200
+GET /api/incidents/9cbf90ca-d91f-4026-8190-07e6e95cbae2/tasks/fb7e3326-6ce9-46bd-a15e-905bbbb7ad44 expected=200 observed=200
+A4_NEW_WRITE_PASS fb7e3326-6ce9-46bd-a15e-905bbbb7ad44

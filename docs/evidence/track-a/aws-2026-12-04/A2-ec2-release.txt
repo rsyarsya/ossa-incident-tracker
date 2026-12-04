@@ -1,0 +1,13 @@
+OSSA Track A, 2026-12-04, us-east-1
+EC2 i-00ab92ae284b6f310
+RDS ossa-track-a-mysql, available, publicly accessible false, MySQL 8.4.9
+EC2 archive ossa-track-a-ec2.tar.gz
+SHA-256 4e9e49e1eaf574f3e6175a77d39521c45c8326f37426feb5e87d69378f075384
+Package verified before transfer to EC2 with sha256sum -c.
+
+Recorded bootstrap output after running migrations and verifying the installed package:
+Ran 19 tests in 0.601s
+OK
+GET /health/ready HTTP 200 {"status":"ready"}
+POST /_probe HTTP 404
+A2_PASS

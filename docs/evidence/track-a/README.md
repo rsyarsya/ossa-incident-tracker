@@ -1,0 +1,14 @@
+# Bukti assessment OSSA Track A
+
+Pengujian AWS dilakukan pada 4 Desember 2026 di sandbox AWS Academy, region `us-east-1`. Data laporan, tugas, dan akun petugas dibuat untuk pengujian. Portal aktif mengikuti masa berlaku sesi sandbox. [Portal IT](https://dfxgpcyp4bsy2.cloudfront.net/tim-it)
+
+| Checkpoint | Hasil | Bukti |
+| --- | --- | --- |
+| EC2 ke RDS privat | Probe menulis dengan HTTP `201`. Setelah restart service dan pergantian PID, pembacaan HTTP `200` dan SQL menghasilkan ID serta nilai yang sama lewat TLS. Probe dinonaktifkan seusai verifikasi. | [Konfigurasi RDS](aws-2026-12-04/A1-network-rerun.json), [aturan koneksi](aws-2026-12-04/A1-rds-ingress-rerun.json), [tulis–restart–baca](aws-2026-12-04/A1-write-restart-read-rerun.txt) |
+| API tugas dan Arsip | 19 tes lulus dari EC2 pada RDS MySQL 8.4.9 privat. Pengarsipan tugas terbuka ditolak. Tugas yang dibatalkan dengan alasan muncul di Arsip dan riwayat mencatat pelaku, tanggal, status lama, dan status baru. | [Versi paket EC2](aws-2026-12-04/A2-ec2-release.txt), [tes MySQL](aws-2026-12-04/A2-A3-ec2-mysql-tests.txt), [siklus tugas](aws-2026-12-04/A2-task-lifecycle.json), [riwayat status](aws-2026-12-04/A2-history.json) |
+| Integrasi portal IT | Bridge Lambda privat menjawab `403` tanpa tanda tangan dan `200` dengan tanda tangan. CloudFront meneruskan login dan alur petugas IT. Penutupan insiden dengan tugas terbuka menghasilkan `409`. Petugas dapat membuka detail tugas Arsip. | [Readiness bridge](aws-2026-12-04/A3-bridge-readiness.txt), [Function URL dan pemeriksaan langsung](aws-2026-12-04/A3-direct-guard.txt), [tampilan Arsip](aws-2026-12-04/A3-portal-arsip.jpg) |
+| Akses, persistensi, dan pemulihan | Anonim mendapat `401`, pelapor dan Origin asing mendapat `403`, dan petugas IT mendapat `200`. Riwayat dan daftar dimuat ulang dengan hasil identik setelah reboot EC2, penghentian service, dan pemutusan sementara koneksi RDS. Kedua gangguan menghasilkan `503` pada tugas dan penutupan, sementara laporan baru tetap dibuat dengan `201`. Setelah RDS kembali terhubung, penutupan manual mendapat `200` dan pembuatan tugas baru mendapat `201`. | [Matriks akses](aws-2026-12-04/A4-access-matrix.txt), [uji jaringan](aws-2026-12-04/A4-outside-bridge.txt), [data sebelum dan sesudah](aws-2026-12-04/A4-persistence-before-after.json), [log pemulihan](aws-2026-12-04/A3-A4-portal-checks.log), [tugas baru](aws-2026-12-04/A4-new-write.txt), [portal sesudah pemulihan](aws-2026-12-04/A4-portal-setelah-pulih.jpg) |
+
+Tangkapan layar portal memperlihatkan insiden `7909aaa4-f533-4953-ac97-637477eea597`. ID tugas duplikat yang terlihat pada panel Arsip adalah `34c65604-cb82-4f51-ad1a-a54de69763af`, tercatat pada snapshot dan log API CloudFront.
+
+Bukti terdahulu tetap tersedia. [Probe 3 Desember](A1-write-restart-read.txt), [jaringan 3 Desember](A1-ec2-rds-network.txt), [alur lokal](local-gateway-lifecycle.json), [pemulihan lokal](local-db-recovery.txt).

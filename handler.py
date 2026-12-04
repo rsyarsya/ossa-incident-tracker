@@ -57,14 +57,19 @@ def read_incidents(s3, bucket):
     return items
 
 
-def request_fields(event):
-    body = event.get("body")
+def request_body(event):
+    body = event.get("body") or ""
     if not isinstance(body, str):
-        raise RequestError(400, "Expected a JSON object")
+        raise RequestError(400, "Invalid request body")
     try:
-        if event.get("isBase64Encoded"):
-            body = base64.b64decode(body, validate=True).decode("utf-8")
-        fields = json.loads(body)
+        return base64.b64decode(body, validate=True) if event.get("isBase64Encoded") else body.encode()
+    except (ValueError, binascii.Error) as error:
+        raise RequestError(400, "Invalid request body") from error
+
+
+def request_fields(event):
+    try:
+        fields = json.loads(request_body(event))
     except (ValueError, binascii.Error, RecursionError) as error:
         raise RequestError(400, "Invalid JSON body") from error
     if not isinstance(fields, dict):
@@ -146,23 +151,47 @@ def incident_key(path):
 def lambda_handler(event, context, *, s3=None):
     path = event.get("rawPath", "")
     method = event.get("requestContext", {}).get("http", {}).get("method")
+    internal = path.startswith("/internal/incidents/")
+    guarded = os.environ.get("OSSA_TRACK_A_GUARD") == "1"
     collection = path == "/incidents" and method in ("GET", "POST")
     key = None
-    if path.startswith("/incidents/") and method in ("PATCH", "DELETE"):
+    if internal and guarded and method in ("PATCH", "DELETE"):
+        key = incident_key(path.removeprefix("/internal"))
+    elif path.startswith("/incidents/") and method in ("GET", "PATCH", "DELETE"):
         key = incident_key(path)
     if not collection and key is None:
         return response(404, {"error": "Route not found"})
     try:
+        if internal:
+            from track_a.service_auth import AUTH_HEADER, verify_request
+
+            headers = event.get("headers", {})
+            actor = verify_request(
+                os.environ.get("OSSA_TRACK_A_INCIDENT_KEY"),
+                headers.get(AUTH_HEADER.lower()), method, path, request_body(event),
+            )
+            if actor != ("track-a", ""):
+                raise RequestError(403, "Incident operation requires Track A")
+        fields = request_fields(event) if method == "PATCH" else None
+        if not internal and guarded and (method == "DELETE" or
+                                         (fields is not None and fields.get("status") == "resolved")):
+            raise RequestError(403, "Incident operation requires Track A")
+        if internal and method == "PATCH" and fields.get("status") != "resolved":
+            raise RequestError(400, "Expected incident resolution")
         if s3 is None:
             import boto3
             s3 = boto3.client("s3")
         bucket = os.environ["INCIDENT_BUCKET"]
         if method == "GET":
+            if key is not None:
+                stored = s3.get_object(Bucket=bucket, Key=key)
+                with stored["Body"] as stream:
+                    return response(200, json.load(stream))
             return response(200, {"items": read_incidents(s3, bucket)})
         if method == "POST":
             return create_incident(s3, bucket, request_fields(event))
         if method == "PATCH":
-            return patch_incident(s3, bucket, key, request_fields(event))
+            return patch_incident(s3, bucket, key, fields)
         stored = s3.head_object(Bucket=bucket, Key=key)
         s3.delete_object(Bucket=bucket, Key=key, IfMatch=stored["ETag"])
         return response(204)

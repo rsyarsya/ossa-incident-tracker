@@ -1,0 +1,26 @@
+test_bridge_readiness_checks_signature_and_database_in_integrated_mode (test_track_a_integration.AuthenticationTest.test_bridge_readiness_checks_signature_and_database_in_integrated_mode) ... ok
+test_signed_actor_query_body_and_time_cannot_be_changed (test_track_a_integration.AuthenticationTest.test_signed_actor_query_body_and_time_cannot_be_changed) ... ok
+test_track_c_refuses_uncoordinated_mutations (test_track_a_integration.AuthenticationTest.test_track_c_refuses_uncoordinated_mutations) ... ok
+test_cannot_delete_incident_with_archived_task (test_track_a_integration.IncidentOperationsTest.test_cannot_delete_incident_with_archived_task) ... ok
+test_close_is_manual_and_open_tasks_are_reported (test_track_a_integration.IncidentOperationsTest.test_close_is_manual_and_open_tasks_are_reported) ... ok
+test_create_and_close_serialize (test_track_a_integration.IncidentOperationsTest.test_create_and_close_serialize) ... ok
+test_incident_delete_refuses_archived_history_and_retries_empty_delete (test_track_a_integration.IncidentOperationsTest.test_incident_delete_refuses_archived_history_and_retries_empty_delete) ... ok
+test_lost_response_keeps_create_blocked_and_reconciles_on_retry (test_track_a_integration.IncidentOperationsTest.test_lost_response_keeps_create_blocked_and_reconciles_on_retry) ... ok
+test_probe_is_disabled_by_default_and_for_non_loopback_clients (test_track_a_probe.ProbeTest.test_probe_is_disabled_by_default_and_for_non_loopback_clients) ... ok
+test_probe_preserves_id_and_value_across_app_instances (test_track_a_probe.ProbeTest.test_probe_preserves_id_and_value_across_app_instances) ... ok
+test_probe_rejects_invalid_value (test_track_a_probe.ProbeTest.test_probe_rejects_invalid_value) ... ok
+test_readiness_reports_database_failure (test_track_a_probe.ProbeTest.test_readiness_reports_database_failure) ... [2026-12-04 08:59:41,503] WARNING in app: MySQL operation failed (code 2003)
+ok
+test_invalid_create_and_edit_payloads_are_rejected (test_track_a_tasks.TaskApiValidationTest.test_invalid_create_and_edit_payloads_are_rejected) ... ok
+test_tasks_are_not_routed_without_integration_and_require_an_actor (test_track_a_tasks.TaskApiValidationTest.test_tasks_are_not_routed_without_integration_and_require_an_actor) ... ok
+test_unknown_parent_returns_not_found_without_opening_database (test_track_a_tasks.TaskApiValidationTest.test_unknown_parent_returns_not_found_without_opening_database) ... ok
+test_duplicate_is_cancelled_then_archived_with_full_history (test_track_a_tasks.TaskMySQLTest.test_duplicate_is_cancelled_then_archived_with_full_history) ... ok
+test_idempotent_create_rejects_different_payload_and_wrong_parent (test_track_a_tasks.TaskMySQLTest.test_idempotent_create_rejects_different_payload_and_wrong_parent) ... ok
+test_only_one_change_with_same_version_commits (test_track_a_tasks.TaskMySQLTest.test_only_one_change_with_same_version_commits) ... ok
+test_status_write_rolls_back_when_mysql_cannot_insert_history (test_track_a_tasks.TaskMySQLTest.test_status_write_rolls_back_when_mysql_cannot_insert_history) ... [2026-12-04 08:59:41,796] WARNING in app: MySQL operation failed (code 1452)
+ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.601s
+
+OK

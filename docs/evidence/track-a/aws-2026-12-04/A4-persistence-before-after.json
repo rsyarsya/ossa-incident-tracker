@@ -1,0 +1,257 @@
+{
+  "portal": "https://dfxgpcyp4bsy2.cloudfront.net",
+  "path": "/api/incidents/7909aaa4-f533-4953-ac97-637477eea597",
+  "activeId": "2231a122-c1c0-4853-bf9c-8eb0a3bd77fa",
+  "archivedId": "34c65604-cb82-4f51-ad1a-a54de69763af",
+  "before": {
+    "active": [
+      {
+        "archivedAt": null,
+        "archivedBy": null,
+        "assignee": "rina",
+        "createdAt": "2026-12-04T09:12:58.331951Z",
+        "createdBy": "rina",
+        "id": "2231a122-c1c0-4853-bf9c-8eb0a3bd77fa",
+        "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+        "status": "open",
+        "title": "Periksa access point",
+        "version": 1
+      }
+    ],
+    "archive": [
+      {
+        "archivedAt": "2026-12-04T09:13:05.573341Z",
+        "archivedBy": "rina",
+        "assignee": "rina",
+        "createdAt": "2026-12-04T09:12:59.389863Z",
+        "createdBy": "rina",
+        "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+        "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+        "status": "cancelled",
+        "title": "Tugas duplikat",
+        "version": 4
+      }
+    ],
+    "detail": {
+      "archivedAt": "2026-12-04T09:13:05.573341Z",
+      "archivedBy": "rina",
+      "assignee": "rina",
+      "createdAt": "2026-12-04T09:12:59.389863Z",
+      "createdBy": "rina",
+      "history": [
+        {
+          "actorId": "budi",
+          "actorName": "Budi",
+          "changedAt": "2026-12-04T09:13:03.636293Z",
+          "fromStatus": "open",
+          "reason": null,
+          "toStatus": "in_progress"
+        },
+        {
+          "actorId": "rina",
+          "actorName": "Rina",
+          "changedAt": "2026-12-04T09:13:04.515179Z",
+          "fromStatus": "in_progress",
+          "reason": "Duplikat",
+          "toStatus": "cancelled"
+        }
+      ],
+      "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+      "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+      "status": "cancelled",
+      "title": "Tugas duplikat",
+      "version": 4
+    }
+  },
+  "checks": [
+    {
+      "at": "2026-12-04T09:13:45.583202+00:00",
+      "after": {
+        "active": [
+          {
+            "archivedAt": null,
+            "archivedBy": null,
+            "assignee": "rina",
+            "createdAt": "2026-12-04T09:12:58.331951Z",
+            "createdBy": "rina",
+            "id": "2231a122-c1c0-4853-bf9c-8eb0a3bd77fa",
+            "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+            "status": "open",
+            "title": "Periksa access point",
+            "version": 1
+          }
+        ],
+        "archive": [
+          {
+            "archivedAt": "2026-12-04T09:13:05.573341Z",
+            "archivedBy": "rina",
+            "assignee": "rina",
+            "createdAt": "2026-12-04T09:12:59.389863Z",
+            "createdBy": "rina",
+            "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+            "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+            "status": "cancelled",
+            "title": "Tugas duplikat",
+            "version": 4
+          }
+        ],
+        "detail": {
+          "archivedAt": "2026-12-04T09:13:05.573341Z",
+          "archivedBy": "rina",
+          "assignee": "rina",
+          "createdAt": "2026-12-04T09:12:59.389863Z",
+          "createdBy": "rina",
+          "history": [
+            {
+              "actorId": "budi",
+              "actorName": "Budi",
+              "changedAt": "2026-12-04T09:13:03.636293Z",
+              "fromStatus": "open",
+              "reason": null,
+              "toStatus": "in_progress"
+            },
+            {
+              "actorId": "rina",
+              "actorName": "Rina",
+              "changedAt": "2026-12-04T09:13:04.515179Z",
+              "fromStatus": "in_progress",
+              "reason": "Duplikat",
+              "toStatus": "cancelled"
+            }
+          ],
+          "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+          "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+          "status": "cancelled",
+          "title": "Tugas duplikat",
+          "version": 4
+        }
+      }
+    },
+    {
+      "at": "2026-12-04T09:13:57.314632+00:00",
+      "after": {
+        "active": [
+          {
+            "archivedAt": null,
+            "archivedBy": null,
+            "assignee": "rina",
+            "createdAt": "2026-12-04T09:12:58.331951Z",
+            "createdBy": "rina",
+            "id": "2231a122-c1c0-4853-bf9c-8eb0a3bd77fa",
+            "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+            "status": "open",
+            "title": "Periksa access point",
+            "version": 1
+          }
+        ],
+        "archive": [
+          {
+            "archivedAt": "2026-12-04T09:13:05.573341Z",
+            "archivedBy": "rina",
+            "assignee": "rina",
+            "createdAt": "2026-12-04T09:12:59.389863Z",
+            "createdBy": "rina",
+            "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+            "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+            "status": "cancelled",
+            "title": "Tugas duplikat",
+            "version": 4
+          }
+        ],
+        "detail": {
+          "archivedAt": "2026-12-04T09:13:05.573341Z",
+          "archivedBy": "rina",
+          "assignee": "rina",
+          "createdAt": "2026-12-04T09:12:59.389863Z",
+          "createdBy": "rina",
+          "history": [
+            {
+              "actorId": "budi",
+              "actorName": "Budi",
+              "changedAt": "2026-12-04T09:13:03.636293Z",
+              "fromStatus": "open",
+              "reason": null,
+              "toStatus": "in_progress"
+            },
+            {
+              "actorId": "rina",
+              "actorName": "Rina",
+              "changedAt": "2026-12-04T09:13:04.515179Z",
+              "fromStatus": "in_progress",
+              "reason": "Duplikat",
+              "toStatus": "cancelled"
+            }
+          ],
+          "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+          "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+          "status": "cancelled",
+          "title": "Tugas duplikat",
+          "version": 4
+        }
+      }
+    },
+    {
+      "at": "2026-12-04T09:14:19.102399+00:00",
+      "after": {
+        "active": [
+          {
+            "archivedAt": null,
+            "archivedBy": null,
+            "assignee": "rina",
+            "createdAt": "2026-12-04T09:12:58.331951Z",
+            "createdBy": "rina",
+            "id": "2231a122-c1c0-4853-bf9c-8eb0a3bd77fa",
+            "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+            "status": "open",
+            "title": "Periksa access point",
+            "version": 1
+          }
+        ],
+        "archive": [
+          {
+            "archivedAt": "2026-12-04T09:13:05.573341Z",
+            "archivedBy": "rina",
+            "assignee": "rina",
+            "createdAt": "2026-12-04T09:12:59.389863Z",
+            "createdBy": "rina",
+            "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+            "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+            "status": "cancelled",
+            "title": "Tugas duplikat",
+            "version": 4
+          }
+        ],
+        "detail": {
+          "archivedAt": "2026-12-04T09:13:05.573341Z",
+          "archivedBy": "rina",
+          "assignee": "rina",
+          "createdAt": "2026-12-04T09:12:59.389863Z",
+          "createdBy": "rina",
+          "history": [
+            {
+              "actorId": "budi",
+              "actorName": "Budi",
+              "changedAt": "2026-12-04T09:13:03.636293Z",
+              "fromStatus": "open",
+              "reason": null,
+              "toStatus": "in_progress"
+            },
+            {
+              "actorId": "rina",
+              "actorName": "Rina",
+              "changedAt": "2026-12-04T09:13:04.515179Z",
+              "fromStatus": "in_progress",
+              "reason": "Duplikat",
+              "toStatus": "cancelled"
+            }
+          ],
+          "id": "34c65604-cb82-4f51-ad1a-a54de69763af",
+          "incidentId": "7909aaa4-f533-4953-ac97-637477eea597",
+          "status": "cancelled",
+          "title": "Tugas duplikat",
+          "version": 4
+        }
+      }
+    }
+  ]
+}

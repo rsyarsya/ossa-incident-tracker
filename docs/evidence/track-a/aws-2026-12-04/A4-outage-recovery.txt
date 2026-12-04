@@ -1,0 +1,40 @@
+recovered 2026-12-04T09:13:42.464265+00:00 to 2026-12-04T09:13:45.583444+00:00 passed=True
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+offline 2026-12-04T09:13:47.613750+00:00 to 2026-12-04T09:13:52.097727+00:00 passed=True
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=503 observed=503
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=503 observed=503
+GET /api/incidents expected=200 observed=200
+POST /lapor/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /api/incidents expected=201 observed=201
+recovered 2026-12-04T09:13:54.385788+00:00 to 2026-12-04T09:13:57.314904+00:00 passed=True
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+offline 2026-12-04T09:14:05.951458+00:00 to 2026-12-04T09:14:14.499447+00:00 passed=True
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=503 observed=503
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=503 observed=503
+GET /api/incidents expected=200 observed=200
+POST /lapor/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /api/incidents expected=201 observed=201
+recovered 2026-12-04T09:14:15.711090+00:00 to 2026-12-04T09:14:22.884112+00:00 passed=True
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/2231a122-c1c0-4853-bf9c-8eb0a3bd77fa expected=200 observed=200
+GET /api/incidents expected=200 observed=200
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=200 observed=200
+DELETE /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=409 observed=409

@@ -1,0 +1,2 @@
+unsigned bridge readiness 403
+signed bridge readiness 200

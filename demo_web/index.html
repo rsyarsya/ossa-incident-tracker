@@ -89,6 +89,21 @@ article + article { border-top: 1px solid var(--line); }
 }
 .attachment-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: 30rem; margin-top: .75rem; }
 .attachment-actions { margin-top: .75rem; }
+.task-panel { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
+.task-panel summary { color: var(--accent); cursor: pointer; font-weight: 700; width: fit-content; }
+.task-content { display: grid; gap: .75rem; margin-top: .7rem; }
+.task-content > p:empty, .task-list:empty { display: none; }
+.task-content button[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--accent); }
+.task-list { list-style: none; margin: 0; padding: 0; }
+.task-list > li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.task-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .45rem; overflow-wrap: anywhere; }
+.task-owner { color: var(--muted); margin-bottom: .45rem; font-size: .9rem; }
+.task-detail { margin-top: .7rem; padding-inline-start: .75rem; border-inline-start: 2px solid var(--line); overflow-wrap: anywhere; }
+.task-detail h4 { margin: 0; }
+.task-detail ol { padding-inline-start: 1.45rem; }
+.task-detail li + li { margin-top: .55rem; }
+.task-detail li p { color: var(--muted); font-size: .88rem; }
+.task-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem,100%),1fr)); gap: .55rem; }
 </style>
 <header class="top">
   <div class="bar">
@@ -151,6 +166,7 @@ const items = byId("items");
 const screenshot = byId("screenshot");
 const retryUpload = byId("retry-upload");
 let attachmentsEnabled = false;
+let taskOwners = [];
 let pendingAttachment = null;
 const portal = location.pathname;
 const role = {"/lapor":"reporter", "/tim-it":"it"}[portal];
@@ -196,7 +212,16 @@ async function api(path, method = "GET", body) {
   const data = await result.json();
   if (!result.ok) {
     if (result.status === 401) showWorkspace(false);
-    const failure = new Error(data.error);
+    const taskErrors = {
+      track_a_unavailable: "Layanan tugas sedang tidak tersedia. Coba lagi setelah layanan pulih.",
+      database_unavailable: "Layanan tugas sedang tidak tersedia. Coba lagi setelah layanan pulih.",
+      task_version_conflict: "Tugas sudah berubah. Muat ulang tugas sebelum menyimpan.",
+      incident_has_tasks: "Laporan ini masih memiliki tugas atau riwayat di Arsip.",
+      incident_unavailable_for_new_tasks: "Insiden sedang ditutup atau sudah selesai.",
+    };
+    const blockers = data.openTasks?.map(task => task.title).join(", ");
+    const failure = new Error(blockers ? "Selesaikan atau batalkan tugas berikut sebelum menutup insiden. " + blockers :
+      taskErrors[data.code || data.error] || data.error || "Permintaan belum berhasil.");
     failure.status = result.status;
     throw failure;
   }
@@ -236,6 +261,7 @@ function selectField(form, label, name, options, selected) {
   }
   field.value = selected;
   group.append(field);
+  return field;
 }
 
 function triageForm(entry, item, path) {
@@ -305,6 +331,209 @@ function attachmentViewer(entry, path) {
   entry.append(actions);
 }
 
+const taskStatuses = {
+  open: "Terbuka", in_progress: "Dikerjakan", done: "Selesai", cancelled: "Dibatalkan",
+};
+const taskTransitions = {
+  open: ["in_progress", "done", "cancelled"],
+  in_progress: ["done", "cancelled"],
+  done: [], cancelled: [],
+};
+const historyDate = new Intl.DateTimeFormat("id-ID", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta",
+});
+
+function taskEditor(panel, task, save) {
+  const form = document.createElement("form");
+  form.className = "task-form";
+  const fields = document.createElement("div");
+  fields.className = "task-fields";
+  const title = document.createElement("input");
+  title.name = "title";
+  title.required = true;
+  title.maxLength = 160;
+  title.value = task?.title || "";
+  line(fields, "label", "Judul tugas").append(title);
+  const owners = task && !taskOwners.some(([id]) => id === task.assignee)
+    ? [...taskOwners, [task.assignee, task.assignee]] : taskOwners;
+  selectField(fields, "Penanggung jawab", "assignee", owners, task?.assignee || owners[0][0]);
+
+  if (task) {
+    const options = [task.status, ...(taskTransitions[task.status] || [])];
+    const status = selectField(fields, "Status tugas", "status",
+      options.map(value => [value, taskStatuses[value]]), task.status);
+    const reason = document.createElement("input");
+    reason.name = "reason";
+    reason.maxLength = 500;
+    const reasonGroup = line(fields, "label", "Alasan pembatalan");
+    reasonGroup.append(reason);
+    const updateReason = () => {
+      reason.required = status.value === "cancelled" && task.status !== "cancelled";
+      reasonGroup.hidden = !reason.required;
+      reason.disabled = !reason.required;
+    };
+    status.onchange = updateReason;
+    updateReason();
+  }
+  form.append(fields);
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const submit = line(actions, "button", task ? "Simpan tugas" : "Buat tugas");
+  submit.className = "primary";
+  form.append(actions);
+  const requestId = task ? null : crypto.randomUUID();
+  form.onsubmit = event => {
+    event.preventDefault();
+    perform(submit, async () => {
+      const payload = Object.fromEntries(new FormData(form));
+      if (task) {
+        for (const field of ["title", "assignee", "status"]) {
+          if (payload[field] === task[field]) delete payload[field];
+        }
+        if (!Object.keys(payload).length) return;
+        payload.version = task.version;
+      } else {
+        payload.requestId = requestId;
+      }
+      await save(payload);
+    });
+  };
+  panel.append(form);
+  return form;
+}
+
+function taskPanel(entry, incident, path) {
+  const panel = document.createElement("details");
+  panel.className = "task-panel";
+  line(panel, "summary", "Tindak Lanjut");
+  const body = document.createElement("div");
+  body.className = "task-content";
+  const toolbar = document.createElement("div");
+  toolbar.className = "actions";
+  const list = document.createElement("ul");
+  list.className = "task-list";
+  const status = line(body, "p", "");
+  status.setAttribute("role", "status");
+  const controls = document.createElement("div");
+  const base = path + "/tasks";
+  let selected = "active";
+  let loaded = false;
+  let sequence = 0;
+  const tabs = [
+    ["active", "Aktif"],
+    ["archive", "Arsip"],
+  ].map(([view, label]) => [view, button(label, () => load(view))]);
+
+  async function load(view) {
+    const request = ++sequence;
+    status.textContent = "Memuat tugas…";
+    try {
+      const {items: tasks} = await api(base + "?view=" + view);
+      if (request !== sequence) return;
+      selected = view;
+      loaded = true;
+      tabs.forEach(([value, tab]) => tab.setAttribute("aria-pressed", String(value === view)));
+      controls.hidden = view !== "active";
+      list.replaceChildren();
+      for (const task of tasks) taskRow(task, view);
+      status.textContent = tasks.length ? "" :
+        (view === "archive" ? "Belum ada tugas di Arsip." : "Belum ada tugas aktif.");
+    } catch (error) {
+      if (request !== sequence) return;
+      status.textContent = "Daftar tugas belum bisa diperbarui. Gunakan Muat ulang tugas.";
+      throw error;
+    }
+  }
+
+  function taskRow(task, view) {
+    const row = document.createElement("li");
+    const title = document.createElement("div");
+    title.className = "task-heading";
+    line(title, "strong", task.title);
+    line(title, "span", taskStatuses[task.status]).className = "status";
+    row.append(title);
+    const owner = taskOwners.find(([id]) => id === task.assignee)?.[1] || task.assignee;
+    line(row, "p", owner).className = "task-owner";
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const detail = document.createElement("div");
+    detail.className = "task-detail";
+    detail.hidden = true;
+    const target = base + "/" + encodeURIComponent(task.id);
+    const detailButton = button("Lihat detail", async () => {
+      if (!detail.hidden) {
+        detail.hidden = true;
+        detailButton.textContent = "Lihat detail";
+        detailButton.setAttribute("aria-expanded", "false");
+        return;
+      }
+      const record = await api(target);
+      detail.replaceChildren();
+      line(detail, "h4", "Riwayat status");
+      if (!record.history.length) line(detail, "p", "Belum ada perubahan status.");
+      else {
+        const history = document.createElement("ol");
+        for (const event of record.history) {
+          const change = `${taskStatuses[event.fromStatus]} → ${taskStatuses[event.toStatus]}`;
+          const item = line(history, "li", change);
+          const date = historyDate.format(new Date(event.changedAt));
+          line(item, "p", `${event.actorName} · ${date} WIB`);
+          if (event.reason) line(item, "p", event.reason);
+        }
+        detail.append(history);
+      }
+      if (view === "active" && incident.editable && record.archivedAt === null) {
+        taskEditor(detail, record, async payload => {
+          await api(target, "PATCH", payload);
+          await load(selected);
+          notice("Tugas diperbarui.");
+        });
+      }
+      detail.hidden = false;
+      detailButton.textContent = "Tutup detail";
+      detailButton.setAttribute("aria-expanded", "true");
+    });
+    detailButton.setAttribute("aria-expanded", "false");
+    actions.append(detailButton);
+    if (view === "active" && incident.editable) {
+      actions.append(button("Hapus", async () => {
+        if (taskTransitions[task.status]?.length) {
+          throw new Error("Selesaikan atau batalkan tugas sebelum mengarsipkannya.");
+        }
+        await api(target, "DELETE");
+        await load(selected);
+        notice("Tugas dipindahkan ke Arsip.");
+      }));
+    }
+    row.append(actions, detail);
+    list.append(row);
+  }
+
+  for (const [view, tab] of tabs) {
+    tab.setAttribute("aria-pressed", String(view === selected));
+    toolbar.append(tab);
+  }
+  toolbar.append(button("Muat ulang tugas", () => load(selected)));
+  if (incident.editable && incident.status !== "resolved") {
+    function buildCreateForm() {
+      controls.replaceChildren();
+      taskEditor(controls, null, async payload => {
+        await api(base, "POST", payload);
+        buildCreateForm();
+        await load("active");
+        notice("Tugas dibuat.");
+      });
+    }
+    buildCreateForm();
+  }
+  body.append(toolbar, list, controls);
+  panel.append(body);
+  panel.ontoggle = () => {
+    if (panel.open && !loaded && sequence === 0) load(selected).catch(() => {});
+  };
+  entry.append(panel);
+}
+
 function render(list) {
   items.replaceChildren();
   if (!list.length) line(items, "p", "Belum ada insiden.");
@@ -337,6 +566,7 @@ function render(list) {
     const path = "/api/incidents/" + encodeURIComponent(item.id);
     if (attachmentsEnabled && item.reportedBy) attachmentViewer(entry, path);
     if (item.editable) triageForm(entry, item, path);
+    if (taskOwners.length) taskPanel(entry, item, path);
     items.append(entry);
   }
 }
@@ -352,6 +582,7 @@ async function openPortal() {
     return;
   }
   attachmentsEnabled = Boolean(user.attachments);
+  taskOwners = user.taskOwners || [];
   byId("attachment-field").hidden = !attachmentsEnabled;
   showWorkspace(true);
   byId("account-name").textContent = user.username;
