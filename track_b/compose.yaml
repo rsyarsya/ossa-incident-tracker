@@ -15,7 +15,7 @@ services:
       timeout: 4s
       retries: 40
   api:
-    image: ossa-incident-api:b1
+    image: ${OSSA_INCIDENT_IMAGE:-ossa-incident-api:b1}
     build:
       context: ..
       dockerfile: track_b/Dockerfile

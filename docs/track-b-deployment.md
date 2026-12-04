@@ -62,3 +62,31 @@ printf '%s@%s\n' "$uri" "$digest"
 4. Simpan digest hasil `describe-images`, keluaran verifikasi digest pada EC2, dan hasil `verify_ec2.sh`. Catat juga `PubliclyAccessible=false`, enkripsi storage, dan sumber aturan port 3306. B2 lulus saat digest ECR cocok dengan referensi container dan dua ID sampel dari localhost cocok dengan hasil SQL independen.
 
 Jika izin ECR memblokir publikasi, siapkan build di EC2 dari source yang diverifikasi. Gunakan `docker build -f track_b/Dockerfile -t ossa-incident-api:b2-lab .` dan berikan tag lokal itu ke skrip di langkah 3. Catat hasil koneksi RDS dan kegagalan izin ECR pada bukti assessment.
+
+## Uji pemulihan B4 di EC2
+
+Dari checkout di EC2, gunakan image API yang telah ditarik dan diverifikasi pada bagian deployment ECR. Konfigurasi RDS runtime dari B2 diperlukan. Contoh ini menyiapkan Reporting untuk pertama kali pada host demo.
+
+```bash
+network=ossa-track-b-reporting
+docker network inspect "$network" >/dev/null 2>&1 || docker network create "$network"
+docker build -f track_b/Dockerfile --target reporting -t ossa-triage-reporting:b4 .
+bash track_b/deploy/run_ec2.sh "$OSSA_B2_RELEASE" "$network"
+docker run -d --name ossa-track-b-reporting --restart unless-stopped \
+  --network "$network" --publish 127.0.0.1:8012:8000 \
+  -e OSSA_INCIDENT_API_URL=http://api:8000/incidents ossa-triage-reporting:b4
+curl --fail --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:8012/reports/triage
+```
+
+Dari shell root di EC2, jalankan pemeriksaan berikut. Pemeriksa membuat ulang container API dari referensi image yang dipakai container awal. Untuk rilis ECR, simpan keluaran `docker pull` berdasarkan digest bersama log HTTP sebelum, selama, dan sesudah gangguan.
+
+```bash
+set -o pipefail
+{
+  bash track_b/deploy/verify_ec2.sh &&
+  python3 -m track_b.verify_b4 --ec2 "$network" &&
+  bash track_b/deploy/verify_ec2.sh
+} | tee B4-ec2-recovery.log
+```
+
+Dua pemeriksaan SQL menggunakan koneksi TLS ke RDS privat. Pemeriksa pemulihan menguji insiden fiktif yang dibuat khusus untuk B4, lalu membersihkannya. Gunakan hanya proyek dan database demo.

@@ -84,3 +84,15 @@ Pemeriksa mengubah status sampel Finance menjadi `resolved`. Untuk mengulang dar
 ```sh
 docker compose -p ossa-b3-demo -f track_b/compose.yaml down
 ```
+
+## Track B4 · Persistensi dan pemulihan
+
+Jalankan pemeriksa dari root checkout setelah proyek demo B3 berjalan. Pemeriksa membuat satu insiden fiktif, mengubah statusnya menjadi `investigating/high`, lalu menghentikan dan membuat ulang container Incident API. Ia membandingkan seluruh data insiden dan hitungan triase sebelum dan sesudah pembuatan ulang, memeriksa ID container dan image, serta menghapus insiden uji. [Log pemulihan Docker Compose](B4-recovery.log)
+
+```sh
+python -m track_b.verify_b4 --project ossa-b3-demo
+```
+
+Pemeriksaan lokal lulus ketika Reporting memberi HTTP `503` selama API berhenti, kembali ke HTTP `200` setelah API pulih, dan mengembalikan hitungan yang sama dengan tahap sebelum gangguan. Compose menjalankan API dari image yang sudah tersedia. Untuk memakai image dari ECR di Compose, tarik image berdasarkan digest, setel `OSSA_INCIDENT_IMAGE` ke referensi `repository@sha256:…`, lalu jalankan service API dengan `--no-build` dan gunakan nilai yang sama pada saat pengujian.
+
+Pada 4 Desember 2026, skenario yang sama lulus di EC2 dengan RDS MySQL privat. ID container API berubah dan ID image tetap sama. Reporting memberi `503` selama API berhenti, lalu kembali ke `200` dengan hitungan yang sama. Query SQL lewat TLS mengembalikan ID sampel yang sama sebelum dan sesudah pengujian. Image Incident API pada pengujian ini dibangun di EC2 karena sesi lab berisi nol repository ECR privat. Verifikasi asal image berdasarkan digest ECR masih terbuka. [Log pemulihan EC2](B4-ec2-recovery.log) · [Panduan deployment](../../track-b-deployment.md#uji-pemulihan-b4-di-ec2)
