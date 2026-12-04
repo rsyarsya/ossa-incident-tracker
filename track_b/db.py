@@ -16,9 +16,12 @@ INSERT_INCIDENT = """
 
 @contextmanager
 def transaction():
+    ca_file = os.environ.get("OSSA_DB_CA")
     connection = pymysql.connect(
         host=os.environ["OSSA_DB_HOST"], database=os.environ["OSSA_DB_NAME"],
+        port=int(os.environ.get("OSSA_DB_PORT", "3306")),
         user=os.environ["OSSA_DB_USER"], password=os.environ["OSSA_DB_PASSWORD"],
+        ssl_ca=ca_file, ssl_verify_cert=bool(ca_file), ssl_verify_identity=bool(ca_file),
         charset="utf8mb4", cursorclass=DictCursor, connect_timeout=5,
         read_timeout=10, write_timeout=10,
     )

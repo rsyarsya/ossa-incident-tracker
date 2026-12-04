@@ -1,0 +1,41 @@
+Track B2 | AWS Academy us-east-1
+Fri Dec  4 03:43:00 PM UTC 2026
+
+Private ECR preflight
+Fri Dec  4 03:42:20 PM UTC 2026
+Private ECR repositories in this session: 0
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the CreateRepository operation: User: <LAB_SESSION> is not authorized to perform: ecr:CreateRepository on resource: arn:aws:ecr:us-east-1:<AWS_ACCOUNT>:repository/ossa-track-b-incident-api because no identity-based policy allows the ecr:CreateRepository action.
+CloudShell ecr:GetAuthorizationToken: allowed
+
+Source archive SHA-256 (CloudShell)
+fafd0e47bf2ac79a5144964316aace4bdd6b44739c50757680479d41ccfcd282
+Build on EC2 (SSM status and selected output)
+Success
+source.tar.gz: OK
+#11 writing image sha256:ec32f2a5cd3b329278a170d6f8b55f88f2bc98fab78df0cfa215693fd2c089bc done
+#11 naming to docker.io/library/ossa-incident-api:b2-lab done
+
+EC2 instance / state / IMDS tokens / security group
+i-06bcef1594c611d0d	running	required	sg-0188c5e0ff6750d56
+RDS identifier / state / public access / storage encryption / MySQL version / security group
+ossa-track-b-mysql	available	False	True	8.4.9	sg-044dbf85564da08bb
+Ingress rules (target / protocol / ports / source group / IPv4 CIDR / IPv6 CIDR)
+sg-044dbf85564da08bb	tcp	3306	3306	sg-0188c5e0ff6750d56	None	None
+
+EC2 runtime verification (SSM)
+Success
+a497f5b2c88442d5012b3d36868be7328040d110991771c68cb6a305cfde0ed0
+Fri Dec  4 15:42:30 UTC 2026
+GET /incidents -> HTTP 200
+HTTP IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+MySQL IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+TLS cipher TLS_AES_256_GCM_SHA384
+Container reference ossa-incident-api:b2-lab | image ID sha256:ec32f2a5cd3b329278a170d6f8b55f88f2bc98fab78df0cfa215693fd2c089bc
+PASS: API reads both sample IDs from the private MySQL database
+EC2 instance identity: LabRole
+EC2 LabRole: ecr:GetAuthorizationToken allowed

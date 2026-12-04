@@ -50,3 +50,9 @@ export OSSA_B1_DB_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_ur
    ```sh
    docker compose -f track_b/compose.yaml down
    ```
+
+## Track B2 di AWS Academy
+
+Pada 4 Desember 2026, container FastAPI yang dibangun di EC2 mengembalikan HTTP `200` untuk `GET /incidents`. Kedua ID sama dengan hasil SQL dari RDS MySQL 8.4.9 privat. Klien MySQL memverifikasi sertifikat dan nama host RDS serta melaporkan cipher `TLS_AES_256_GCM_SHA384`. Security group RDS mengizinkan TCP 3306 hanya dari security group EC2. [Log pengujian AWS](B2-aws.log)
+
+Sesi Cloud Foundations dapat meminta token ECR, tetapi berisi nol repository privat dan AWS menolak `ecr:CreateRepository`. Uji push dan pull berdasarkan digest memerlukan repository privat yang tersedia dengan akses push untuk pembuat rilis dan akses pull untuk role EC2. [Panduan deployment Track B2](../../track-b-deployment.md)
