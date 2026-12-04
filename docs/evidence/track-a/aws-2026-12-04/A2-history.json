@@ -1,0 +1,18 @@
+[
+  {
+    "actorId": "budi",
+    "actorName": "Budi",
+    "changedAt": "2026-12-04T08:59:41.573447Z",
+    "fromStatus": "open",
+    "reason": null,
+    "toStatus": "in_progress"
+  },
+  {
+    "actorId": "rina",
+    "actorName": "Rina",
+    "changedAt": "2026-12-04T08:59:41.589213Z",
+    "fromStatus": "in_progress",
+    "reason": "Duplikat",
+    "toStatus": "cancelled"
+  }
+]

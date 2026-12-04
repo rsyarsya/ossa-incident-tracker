@@ -1,0 +1,63 @@
+{
+  "incident": "54c63dd5-07d9-4c92-b83a-48635ac1f903",
+  "blocked": {
+    "code": "open_tasks",
+    "openTasks": [
+      {
+        "id": "c0f055b5-c093-4d80-b8d1-ca16d2db6992",
+        "status": "open",
+        "title": "Periksa access point"
+      }
+    ]
+  },
+  "active": {
+    "items": []
+  },
+  "archive": {
+    "items": [
+      {
+        "archivedAt": "2026-12-03T03:51:21.106572Z",
+        "archivedBy": "rina",
+        "assignee": "rina",
+        "createdAt": "2026-12-03T03:51:20.808451Z",
+        "createdBy": "rina",
+        "id": "c0f055b5-c093-4d80-b8d1-ca16d2db6992",
+        "incidentId": "54c63dd5-07d9-4c92-b83a-48635ac1f903",
+        "status": "cancelled",
+        "title": "Periksa access point",
+        "version": 4
+      }
+    ]
+  },
+  "detail": {
+    "archivedAt": "2026-12-03T03:51:21.106572Z",
+    "archivedBy": "rina",
+    "assignee": "rina",
+    "createdAt": "2026-12-03T03:51:20.808451Z",
+    "createdBy": "rina",
+    "history": [
+      {
+        "actorId": "budi",
+        "actorName": "Budi",
+        "changedAt": "2026-12-03T03:51:20.995568Z",
+        "fromStatus": "open",
+        "reason": null,
+        "toStatus": "in_progress"
+      },
+      {
+        "actorId": "rina",
+        "actorName": "Rina",
+        "changedAt": "2026-12-03T03:51:21.045701Z",
+        "fromStatus": "in_progress",
+        "reason": "Duplikat",
+        "toStatus": "cancelled"
+      }
+    ],
+    "id": "c0f055b5-c093-4d80-b8d1-ca16d2db6992",
+    "incidentId": "54c63dd5-07d9-4c92-b83a-48635ac1f903",
+    "status": "cancelled",
+    "title": "Periksa access point",
+    "version": 4
+  },
+  "finalIncidentStatus": "resolved"
+}

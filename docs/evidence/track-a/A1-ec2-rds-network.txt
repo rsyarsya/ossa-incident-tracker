@@ -1,0 +1,8 @@
+OSSA | CP1 EC2 to private RDS | us-east-1
+2026-12-03T03:30:17Z
+DB status=available public=False encrypted=True engine=8.4.9 class=db.t3.micro
+DB subnet group ossa-track-a-private
+subnet-048780964c076f7b6 us-east-1b
+subnet-032bb52c490eb3928 us-east-1a
+VPC main route table: 10.88.0.0/16 local
+DB security group inbound: tcp 3306 3306 sg-0f00545d76d4d223e None

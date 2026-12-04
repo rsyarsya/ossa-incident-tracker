@@ -1,0 +1,6 @@
+2026-12-04T09:19:00Z
+CloudShell outside the Track A VPC
+TCP 8000 public readiness: HTTP 000, curl exit 28
+EC2 ingress contains one TCP 8000 rule from the bridge security group sg-05cbac1167789df9b.
+There are no IPv4 CIDRs, IPv6 CIDRs, or prefix lists in that rule.
+The signed readiness check through the bridge returned HTTP 200.

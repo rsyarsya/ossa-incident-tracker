@@ -1,0 +1,8 @@
+EC2 ingress TCP 8000 restricted to the bridge security group
+Function active: ossa-list-incidents
+Incident Function URL: AWS_IAM
+Function active: ossa-track-a-bridge
+unsigned bridge readiness 403
+signed bridge readiness 200
+Bridge has no Function URL
+Incident close guard enabled after bridge readiness passed

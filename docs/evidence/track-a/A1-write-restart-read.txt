@@ -1,0 +1,10 @@
+2026-12-03T03:31:59.339036+00:00
+POST 201 {"id": "ab3344b3-2264-47c1-9ec4-69717ded8367", "value": "ossa-track-a-f6d8c5f1-fba8-44b7-930d-40142936d106"}
+systemd MainPID 26484 -> 26522
+GET 200 {"id": "ab3344b3-2264-47c1-9ec4-69717ded8367", "value": "ossa-track-a-f6d8c5f1-fba8-44b7-930d-40142936d106"}
+SQL {"id": "ab3344b3-2264-47c1-9ec4-69717ded8367", "value": "ossa-track-a-f6d8c5f1-fba8-44b7-930d-40142936d106"}
+TLS TLS_AES_256_GCM_SHA384
+
+After disabling the probe and restarting the service:
+GET /health/ready {"status":"ready"}
+Probe disabled HTTP 404

@@ -1,0 +1,60 @@
+{
+  "active": [
+    {
+      "archivedAt": null,
+      "archivedBy": null,
+      "assignee": "rina",
+      "createdAt": "2026-12-04T08:59:41.537696Z",
+      "createdBy": "rina",
+      "id": "cd3f998b-1767-4953-a3c4-e37e75a9d3ba",
+      "incidentId": "307e41c7-7632-46ad-8fb5-98906e52166f",
+      "status": "open",
+      "title": "Periksa access point",
+      "version": 1
+    }
+  ],
+  "archive": [
+    {
+      "archivedAt": "2026-12-04T08:59:41.603781Z",
+      "archivedBy": "rina",
+      "assignee": "rina",
+      "createdAt": "2026-12-04T08:59:41.551288Z",
+      "createdBy": "rina",
+      "id": "f20d25a5-87dc-481b-bf39-9a2afa4e8fce",
+      "incidentId": "307e41c7-7632-46ad-8fb5-98906e52166f",
+      "status": "cancelled",
+      "title": "Duplikat",
+      "version": 4
+    }
+  ],
+  "detail": {
+    "archivedAt": "2026-12-04T08:59:41.603781Z",
+    "archivedBy": "rina",
+    "assignee": "rina",
+    "createdAt": "2026-12-04T08:59:41.551288Z",
+    "createdBy": "rina",
+    "history": [
+      {
+        "actorId": "budi",
+        "actorName": "Budi",
+        "changedAt": "2026-12-04T08:59:41.573447Z",
+        "fromStatus": "open",
+        "reason": null,
+        "toStatus": "in_progress"
+      },
+      {
+        "actorId": "rina",
+        "actorName": "Rina",
+        "changedAt": "2026-12-04T08:59:41.589213Z",
+        "fromStatus": "in_progress",
+        "reason": "Duplikat",
+        "toStatus": "cancelled"
+      }
+    ],
+    "id": "f20d25a5-87dc-481b-bf39-9a2afa4e8fce",
+    "incidentId": "307e41c7-7632-46ad-8fb5-98906e52166f",
+    "status": "cancelled",
+    "title": "Duplikat",
+    "version": 4
+  }
+}

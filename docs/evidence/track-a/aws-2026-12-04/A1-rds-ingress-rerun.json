@@ -1,0 +1,16 @@
+[
+    {
+        "IpProtocol": "tcp",
+        "FromPort": 3306,
+        "ToPort": 3306,
+        "UserIdGroupPairs": [
+            {
+                "UserId": "[redacted]",
+                "GroupId": "sg-076ece25cc1e0e6b4"
+            }
+        ],
+        "IpRanges": [],
+        "Ipv6Ranges": [],
+        "PrefixListIds": []
+    }
+]

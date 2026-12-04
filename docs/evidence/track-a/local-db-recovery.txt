@@ -1,0 +1,13 @@
+Local MariaDB fixture, isolated TCP 33369. Shutdown at 2026-12-03T10:52:51.1156325+07:00
+POST /tim-it/login 200
+GET /api/incidents/8522a672-cedb-481d-9296-91259302300d/tasks 503
+PATCH /api/incidents/8522a672-cedb-481d-9296-91259302300d 503
+GET /api/incidents 200
+POST /lapor/login 200
+POST /api/incidents 201
+Database ready at 2026-12-03T10:52:56.2333603+07:00
+POST /tim-it/login 200
+GET /api/incidents/8522a672-cedb-481d-9296-91259302300d/tasks?view=active 200
+GET /api/incidents/8522a672-cedb-481d-9296-91259302300d/tasks/e0d558c7-3526-496e-bd40-69bbe6fb6682 200
+PATCH /api/incidents/8522a672-cedb-481d-9296-91259302300d/tasks/83ae335e-9a91-478f-a891-5fd8b85baadd 200
+The active row and archived history survived the database outage.

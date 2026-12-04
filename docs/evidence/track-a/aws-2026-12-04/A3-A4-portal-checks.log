@@ -1,0 +1,86 @@
+2026-12-04T09:12:46.711284+00:00 Verifier phase setup --second-it budi --reporter pelapor
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /lapor/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /api/incidents expected=201 observed=201
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=200 observed=200
+POST /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=201 observed=201
+POST /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=201 observed=201
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=401 observed=401
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=403 observed=403
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=401 observed=401
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=403 observed=403
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=401 observed=401
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=403 observed=403
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=401 observed=401
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=403 observed=403
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=403 observed=403
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=400 observed=400
+DELETE /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=409 observed=409
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=409 observed=409
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+DELETE /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=204 observed=204
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+GET /api/incidents expected=200 observed=200
+2026-12-04T09:13:09.219130+00:00 A3_PORTAL_FLOW_PASS
+2026-12-04T09:13:11.097095+00:00 EC2 boot ID before reboot 6f4c9044-1b59-4e86-af76-eeca4e4385e0
+2026-12-04T09:13:41.862911+00:00 EC2 boot ID after reboot b919161a-7908-4b11-8a50-652d8bd550ef
+2026-12-04T09:13:42.456560+00:00 unsigned bridge readiness 403
+signed bridge readiness 200
+2026-12-04T09:13:42.456625+00:00 Verifier phase recovered
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+2026-12-04T09:13:45.583602+00:00 A4_REBOOT_PASS
+2026-12-04T09:13:47.606095+00:00 Task service stopped
+2026-12-04T09:13:47.606157+00:00 Verifier phase offline --reporter pelapor
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=503 observed=503
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=503 observed=503
+GET /api/incidents expected=200 observed=200
+POST /lapor/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /api/incidents expected=201 observed=201
+2026-12-04T09:13:53.839890+00:00 Task service started
+2026-12-04T09:13:54.375840+00:00 unsigned bridge readiness 403
+signed bridge readiness 200
+2026-12-04T09:13:54.375909+00:00 Verifier phase recovered
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+2026-12-04T09:13:57.315007+00:00 A4_SERVICE_RECOVERY_PASS
+2026-12-04T09:13:57.944246+00:00 Temporarily removed the EC2-to-RDS rule on TCP 3306
+2026-12-04T09:14:05.944389+00:00 Verifier phase offline --reporter pelapor
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks expected=503 observed=503
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=503 observed=503
+GET /api/incidents expected=200 observed=200
+POST /lapor/login expected=200 observed=200
+GET /session expected=200 observed=200
+POST /api/incidents expected=201 observed=201
+2026-12-04T09:14:15.184902+00:00 Restored the original EC2-to-RDS ingress rule
+2026-12-04T09:14:15.703458+00:00 unsigned bridge readiness 403
+signed bridge readiness 200
+2026-12-04T09:14:15.703522+00:00 Verifier phase recovered --finish
+POST /tim-it/login expected=200 observed=200
+GET /session expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=active expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks?view=archive expected=200 observed=200
+GET /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/34c65604-cb82-4f51-ad1a-a54de69763af expected=200 observed=200
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597/tasks/2231a122-c1c0-4853-bf9c-8eb0a3bd77fa expected=200 observed=200
+GET /api/incidents expected=200 observed=200
+PATCH /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=200 observed=200
+DELETE /api/incidents/7909aaa4-f533-4953-ac97-637477eea597 expected=409 observed=409
+2026-12-04T09:14:26.439915+00:00 A4_RDS_RECOVERY_PASS

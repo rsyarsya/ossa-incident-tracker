@@ -10,6 +10,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import UUID
 
+from track_a.service_auth import sign_request
+
 if __package__:
     from .attachments import AttachmentError, AttachmentStorage
 else:
@@ -145,6 +147,71 @@ def read_json(event):
     return fields
 
 
+def call_track_a(method, path, fields, username, account):
+    import boto3
+    from botocore.config import Config
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    body = json.dumps(fields, separators=(",", ":")) if fields is not None else ""
+    unavailable = (503, {"error": "track_a_unavailable"})
+    try:
+        token = sign_request(
+            os.environ["OSSA_TRACK_A_GATEWAY_KEY"], method, path, body.encode(),
+            username, account.get("display_name") or username,
+        )
+        client = boto3.client(
+            "lambda", region_name="us-east-1",
+            config=Config(connect_timeout=2, read_timeout=16, retries={"total_max_attempts": 1}),
+        )
+        response = client.invoke(
+            FunctionName=os.environ["OSSA_TRACK_A_BRIDGE"],
+            Payload=json.dumps({"method": method, "path": path, "body": body, "token": token}).encode(),
+        )
+        if response.get("FunctionError"):
+            return unavailable
+        result = json.load(response["Payload"])
+        return result["status"], result["body"]
+    except (BotoCoreError, ClientError, OSError, ValueError, KeyError):
+        return unavailable
+
+
+def task_request(event, method, path, username, account):
+    prefix, _, tail = path.removeprefix("/api/incidents/").partition("/tasks")
+    try:
+        identifier = str(UUID(prefix))
+        task = "/" + str(UUID(tail[1:])) if tail.startswith("/") else ""
+    except ValueError:
+        return reply(404, {"error": "Tugas atau insiden tidak ditemukan."})
+    if tail != task or method not in ({"GET", "PATCH", "DELETE"} if task else {"GET", "POST"}):
+        return reply(404, {"error": "Halaman tidak ditemukan."})
+    status, incident = upstream("GET", "/incidents/" + identifier)
+    if status != 200:
+        return reply(status, incident)
+    if identifier in SAMPLES:
+        if method != "GET":
+            return reply(404, {"error": "Insiden demo tidak ditemukan."})
+    elif demo_record(incident) is None:
+        return reply(404, {"error": "Insiden demo tidak ditemukan."})
+    view = (event.get("queryStringParameters") or {}).get("view")
+    query = ""
+    if view is not None:
+        if view not in {"active", "archive"} or method != "GET" or task:
+            return reply(400, {"error": "invalid_task_view"})
+        query = "?view=" + view
+    try:
+        fields = read_json(event) if method in {"POST", "PATCH"} else None
+    except ValueError:
+        return reply(400, {"error": "invalid_task_fields"})
+    if fields is not None and "assignee" in fields:
+        candidate = fields["assignee"]
+        if not isinstance(candidate, str) or accounts().get(candidate, {}).get("role") != "it":
+            return reply(400, {"error": "invalid_task_assignee"})
+    status, result = call_track_a(
+        method, f"/incidents/{identifier}/tasks{task}{query}", fields, username, account,
+    )
+    return {**reply(204, None), "body": ""} if status == 204 else reply(status, result)
+
+
 def login(event, role):
     try:
         fields = read_json(event)
@@ -256,16 +323,25 @@ def handler(event, _context):
         return reply(401, {"error": "Masuk untuk membuka OSSA."})
     username, account = user
     role = account["role"]
+    track_a = bool(os.environ.get("OSSA_TRACK_A_BRIDGE"))
     if path == "/session" and method == "GET":
         session = {"username": username, "role": role, "department": account.get("department")}
         if os.environ.get("OSSA_ATTACHMENT_BUCKET"):
             session["attachments"] = True
+        if track_a and role == "it":
+            session["taskOwners"] = [
+                [name, other.get("display_name") or name]
+                for name, other in sorted(accounts().items()) if other.get("role") == "it"
+            ]
         return reply(200, session)
     if path.startswith("/api/incidents/") and "/attachment/" in path:
         return attachment_route(path, method, role, username, event)
     required_role = "reporter" if path == "/api/incidents" and method == "POST" else "it"
     if role != required_role:
         return reply(403, {"error": "Akun ini tidak memiliki izin untuk tindakan tersebut."})
+
+    if track_a and path.startswith("/api/incidents/") and "/tasks" in path:
+        return task_request(event, method, path, username, account)
 
     if path == "/api/incidents":
         if method == "GET":
@@ -297,13 +373,20 @@ def handler(event, _context):
             incident_id = str(UUID(path.removeprefix("/api/incidents/")))
         except ValueError:
             return reply(404, {"error": "Insiden tidak ditemukan."})
-        status, data = upstream("GET", "/incidents")
-        if status != 200:
-            return reply(status, data)
-        report = next((item for item in data["items"] if item["id"] == incident_id), None)
+        incident_path = "/incidents/" + incident_id
+        if track_a:
+            status, data = upstream("GET", incident_path)
+            if status not in {200, 404}:
+                return reply(status, data)
+            report = data if status == 200 else None
+        else:
+            status, data = upstream("GET", "/incidents")
+            if status != 200:
+                return reply(status, data)
+            report = next((item for item in data["items"] if item["id"] == incident_id), None)
         if incident_id in SAMPLES or (report is not None and demo_record(report) is None):
             return reply(404, {"error": "Insiden demo tidak ditemukan."})
-        if report is None:
+        if report is None and not (track_a and method == "DELETE"):
             if method == "DELETE":
                 failed = cleanup_attachment(incident_id)
                 if failed:
@@ -313,9 +396,24 @@ def handler(event, _context):
             fields = read_json(event) if method == "PATCH" else None
         except ValueError:
             return reply(400, {"error": "Isi perubahan dalam format JSON."})
-        status, data = upstream(method, "/incidents/" + incident_id, fields)
-        if status == 204:
+        if track_a and method == "DELETE":
+            status, data = call_track_a(method, incident_path, None, username, account)
+        elif track_a and fields is not None and fields.get("status") == "resolved":
+            status, data = call_track_a("POST", incident_path + "/resolve", fields, username, account)
+            if status == 200 and report["status"] == "resolved":
+                changes = {
+                    name: value for name, value in fields.items()
+                    if name != "status" and data.get(name) != value
+                }
+                if changes:
+                    status, data = upstream("PATCH", incident_path, changes)
+        else:
+            status, data = upstream(method, incident_path, fields)
+        if status == 204 or (status == 404 and method == "DELETE" and report is None):
             failed = cleanup_attachment(incident_id)
-            return failed or {**reply(status, None), "body": ""}
+            if failed:
+                return failed
+            if status == 204:
+                return {**reply(status, None), "body": ""}
         return reply(status, show(data) if status == 200 else data)
     return reply(404, {"error": "Halaman tidak ditemukan."})

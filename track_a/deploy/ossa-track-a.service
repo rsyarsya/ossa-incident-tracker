@@ -1,0 +1,20 @@
+[Unit]
+Description=OSSA Track A task API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ossa-track-a
+Group=ossa-track-a
+WorkingDirectory=/opt/ossa-track-a
+EnvironmentFile=/etc/ossa-track-a/runtime.env
+Environment=OSSA_BIND=127.0.0.1:8000
+ExecStart=/opt/ossa-track-a/.venv/bin/gunicorn --bind ${OSSA_BIND} --workers 2 'track_a.app:create_app()'
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS connectivity_probe (
+    id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    value VARCHAR(255) NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4;
