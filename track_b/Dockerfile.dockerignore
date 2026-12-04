@@ -7,4 +7,6 @@
 !track_b/db.py
 !track_b/seed.py
 !track_b/requirements.txt
+!track_b/requirements-http.txt
+!track_b/reporting.py
 !track_b/schema.sql

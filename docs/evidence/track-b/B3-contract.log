@@ -1,0 +1,24 @@
+Fri Dec  4 15:51:15 UTC 2026
+NAME                       IMAGE                      COMMAND                  SERVICE     CREATED              STATUS                        PORTS
+ossa-b3-demo-api-1         ossa-incident-api:b1       "uvicorn track_b.app…"   api         About a minute ago   Up About a minute (healthy)   127.0.0.1:8011->8000/tcp
+ossa-b3-demo-db-1          mysql:8.4                  "docker-entrypoint.s…"   db          About a minute ago   Up About a minute (healthy)   3306/tcp, 33060/tcp
+ossa-b3-demo-reporting-1   ossa-triage-reporting:b3   "uvicorn track_b.rep…"   reporting   10 seconds ago       Up 8 seconds (healthy)        127.0.0.1:8012->8000/tcp
+ossa-incident-api:b1 sha256:d78fff5db36bcb1341e3f6592e359bac97495d9721baf7ea12f9a21376c74308
+ossa-triage-reporting:b3 sha256:5e6c474380ad9bf5348a4b2392879b6cb20d83e4b8189f53dd70b7e59d4a030c
+ossa-b3-demo_default: ossa-b3-demo-api-1 ossa-b3-demo-db-1
+ossa-b3-demo_reporting: ossa-b3-demo-reporting-1 ossa-b3-demo-api-1
+test_reports_two_samples_across_the_incident_lifecycle (__main__.TriageReportingTest.test_reports_two_samples_across_the_incident_lifecycle) ... GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+Triage report: {'totalOpen': 2, 'bySeverity': {'unassessed': 2, 'high': 0, 'low': 0, 'medium': 0}}
+PATCH http://127.0.0.1:8011/incidents/00000000-0000-4000-8000-000000000001 -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+Triage report: {'totalOpen': 2, 'bySeverity': {'unassessed': 1, 'high': 1, 'low': 0, 'medium': 0}}
+PATCH http://127.0.0.1:8011/incidents/00000000-0000-4000-8000-000000000001 -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+Triage report: {'totalOpen': 1, 'bySeverity': {'unassessed': 1, 'high': 0, 'low': 0, 'medium': 0}}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.115s
+
+OK

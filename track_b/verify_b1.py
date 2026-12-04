@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = os.getenv("OSSA_B1_URL", "http://127.0.0.1:8011")
 
 
-def request(method, path, body=None):
+def request(method, path, body=None, *, url=URL):
     data = json.dumps(body).encode() if body is not None else None
-    req = Request(URL + path, data=data, method=method, headers={"Content-Type": "application/json"})
+    req = Request(url + path, data=data, method=method, headers={"Content-Type": "application/json"})
     try:
         result = urlopen(req, timeout=10)
     except HTTPError as error:

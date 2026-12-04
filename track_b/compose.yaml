@@ -19,6 +19,9 @@ services:
     build:
       context: ..
       dockerfile: track_b/Dockerfile
+    networks:
+      - default
+      - reporting
     environment:
       OSSA_DB_HOST: db
       OSSA_DB_NAME: ossa_track_b
@@ -34,5 +37,27 @@ services:
       interval: 5s
       timeout: 4s
       retries: 12
+  reporting:
+    image: ossa-triage-reporting:b3
+    build:
+      context: ..
+      dockerfile: track_b/Dockerfile
+      target: reporting
+    environment:
+      OSSA_INCIDENT_API_URL: http://api:8000/incidents
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - reporting
+    ports:
+      - "127.0.0.1:8012:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/reports/triage', timeout=4).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+networks:
+  reporting: {}
 volumes:
   incidents:

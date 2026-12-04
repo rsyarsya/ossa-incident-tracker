@@ -56,3 +56,31 @@ export OSSA_B1_DB_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_ur
 Pada 4 Desember 2026, container FastAPI yang dibangun di EC2 mengembalikan HTTP `200` untuk `GET /incidents`. Kedua ID sama dengan hasil SQL dari RDS MySQL 8.4.9 privat. Klien MySQL memverifikasi sertifikat dan nama host RDS serta melaporkan cipher `TLS_AES_256_GCM_SHA384`. Security group RDS mengizinkan TCP 3306 hanya dari security group EC2. [Log pengujian AWS](B2-aws.log)
 
 Sesi Cloud Foundations dapat meminta token ECR, tetapi berisi nol repository privat dan AWS menolak `ecr:CreateRepository`. Uji push dan pull berdasarkan digest memerlukan repository privat yang tersedia dengan akses push untuk pembuat rilis dan akses pull untuk role EC2. [Panduan deployment Track B2](../../track-b-deployment.md)
+
+## Track B3 · Triage Reporting lokal
+
+Triage Reporting berjalan sebagai service kedua di Docker Compose. Endpoint `GET /reports/triage` membaca `GET /incidents` melalui jaringan Docker dan menghitung ulang kasus `new` serta `investigating` setiap kali diminta. Respons memuat `totalOpen` dan `bySeverity` dengan empat kategori termasuk `unassessed`. Service berjalan pada `127.0.0.1:8012` dan Incident API pada `127.0.0.1:8011`. [Log pengujian kedua container](B3-contract.log)
+
+| Tahap kasus Finance | `unassessed` | `low` | `medium` | `high` | `totalOpen` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dua sampel berstatus `new` | 2 | 0 | 0 | 0 | 2 |
+| Finance menjadi `investigating/high` | 1 | 0 | 0 | 1 | 2 |
+| Finance menjadi `resolved/high` | 1 | 0 | 0 | 0 | 1 |
+
+### Mengulang B3
+
+Setel `OSSA_B1_DB_PASSWORD` seperti pada B1. Gunakan nama proyek Compose baru dan pastikan port lokal 8011 dan 8012 tersedia. Jalankan dari root checkout.
+
+```sh
+docker compose -p ossa-b3-demo -f track_b/compose.yaml build api reporting
+docker compose -p ossa-b3-demo -f track_b/compose.yaml up -d --wait db
+docker compose -p ossa-b3-demo -f track_b/compose.yaml run --rm api python -m track_b.seed
+docker compose -p ossa-b3-demo -f track_b/compose.yaml up -d --wait api reporting
+python -m track_b.verify_b3
+```
+
+Pemeriksa mengubah status sampel Finance menjadi `resolved`. Untuk mengulang dari data awal, hentikan proyek Compose yang dipakai lalu gunakan nama proyek baru agar MySQL mendapat volume baru.
+
+```sh
+docker compose -p ossa-b3-demo -f track_b/compose.yaml down
+```
