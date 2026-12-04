@@ -68,6 +68,8 @@ python -m unittest discover -s tests -v
 
 Tes memakai dua insiden fiktif dan tiruan klien S3. Untuk mengulang demo di sandbox AWS Academy, ikuti [panduan deployment](docs/deployment.md).
 
+Untuk menjalankan Incident API Track B secara lokal dengan Docker dan MySQL, gunakan [panduan dan bukti B1](docs/evidence/track-b/README.md).
+
 ## Struktur repositori
 
 | Lokasi | Isi |

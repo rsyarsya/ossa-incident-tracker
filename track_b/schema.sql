@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS incidents (
+    id CHAR(36) CHARACTER SET ascii PRIMARY KEY,
+    title LONGTEXT NOT NULL,
+    description LONGTEXT NOT NULL,
+    department VARCHAR(32) NOT NULL,
+    category VARCHAR(32) NOT NULL,
+    severity VARCHAR(16) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    assignee LONGTEXT NULL,
+    createdAt VARCHAR(32) CHARACTER SET ascii NOT NULL,
+    updatedAt VARCHAR(32) CHARACTER SET ascii NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

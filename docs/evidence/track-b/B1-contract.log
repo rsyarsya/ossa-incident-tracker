@@ -1,0 +1,30 @@
+API image ID = sha256:9431ab1a3cfdcb9b3a19ca16e495cefb25c0ac250b62f0ffab0f51382d5fbe32
+/usr/sbin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)
+test_crud_transitions_and_validation (__main__.IncidentContract.test_crud_transitions_and_validation) ... POST /incidents -> 400
+POST /incidents -> 400
+POST /incidents -> 201
+GET /incidents -> 200
+PATCH /incidents/4f8a792942a9490f9731e9bcdd7e0528 -> 404
+DELETE /incidents/4f8a792942a9490f9731e9bcdd7e0528 -> 404
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 409
+GET /incidents -> 200
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 400
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 200
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 200
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 409
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 200
+GET /incidents -> 200
+DELETE /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 204
+GET /incidents -> 200
+PATCH /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 404
+DELETE /incidents/4f8a7929-42a9-490f-9731-e9bcdd7e0528 -> 404
+ok
+test_sample_records_and_sql_ids (__main__.IncidentContract.test_sample_records_and_sql_ids) ... GET /incidents -> 200
+HTTP IDs = ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002']
+SQL IDs  = ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002']
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.004s
+
+OK

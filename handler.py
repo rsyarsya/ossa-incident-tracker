@@ -97,23 +97,27 @@ def save_incident(s3, bucket, key, incident, **condition):
     )
 
 
-def create_incident(s3, bucket, fields):
+def new_incident(fields):
     if fields.keys() != REPORT_FIELDS:
         raise RequestError(400, "Expected title, description, department, and category")
     check_choice(fields, "department", DEPARTMENTS)
     check_choice(fields, "category", CATEGORIES)
     now = utc_now()
-    incident = {
+    return {
         **fields, "title": text_field(fields, "title"),
         "description": text_field(fields, "description"),
         "id": str(uuid4()), "severity": "unassessed", "status": "new",
         "assignee": None, "createdAt": now, "updatedAt": now,
     }
+
+
+def create_incident(s3, bucket, fields):
+    incident = new_incident(fields)
     save_incident(s3, bucket, f"incidents/{incident['id']}.json", incident, IfNoneMatch="*")
     return response(201, incident)
 
 
-def patch_incident(s3, bucket, key, fields):
+def validate_triage(fields):
     if not fields or not fields.keys() <= TRIAGE_FIELDS:
         raise RequestError(400, "Expected severity, assignee, or status")
     if "severity" in fields:
@@ -123,29 +127,41 @@ def patch_incident(s3, bucket, key, fields):
     if "status" in fields:
         check_choice(fields, "status", STATUSES)
 
-    stored = s3.get_object(Bucket=bucket, Key=key)
-    with stored["Body"] as stream:
-        incident = json.load(stream)
+
+def apply_triage(incident, fields):
     if "status" in fields:
         step = STATUSES.index(fields["status"]) - STATUSES.index(incident["status"])
         if step not in (0, 1):
             raise RequestError(409, "Status must advance one step at a time")
     if any(incident.get(name) != value for name, value in fields.items()):
-        incident.update(fields)
-        incident["updatedAt"] = utc_now()
+        return {**incident, **fields, "updatedAt": utc_now()}
+    return incident
+
+
+def patch_incident(s3, bucket, key, fields):
+    validate_triage(fields)
+    stored = s3.get_object(Bucket=bucket, Key=key)
+    with stored["Body"] as stream:
+        original = json.load(stream)
+    incident = apply_triage(original, fields)
+    if incident != original:
         save_incident(s3, bucket, key, incident, IfMatch=stored["ETag"])
     return response(200, incident)
 
 
-def incident_key(path):
-    identifier = path.removeprefix("/incidents/")
+def canonical_incident_id(identifier):
     try:
         canonical_id = str(UUID(identifier))
     except ValueError:
         return None
     if canonical_id != identifier.lower():
         return None
-    return f"incidents/{canonical_id}.json"
+    return canonical_id
+
+
+def incident_key(path):
+    identifier = canonical_incident_id(path.removeprefix("/incidents/"))
+    return f"incidents/{identifier}.json" if identifier is not None else None
 
 
 def lambda_handler(event, context, *, s3=None):

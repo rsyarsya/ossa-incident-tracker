@@ -1,0 +1,52 @@
+# Track B · B1 lokal
+
+Pada 4 Desember 2026, container FastAPI membaca dan menulis ke MySQL 8.4 di jaringan Docker Compose lokal. `GET /incidents` dan `SELECT id FROM incidents ORDER BY id` mengembalikan dua UUID yang sama dengan data fiktif di [samples](../../../samples/). Pemeriksa juga mencocokkan semua field pada kedua sampel.
+
+| Pengujian | Hasil |
+| --- | --- |
+| Membangun image `ossa-incident-api:b1` | [Log build Docker](B1-build.log) |
+| Membuat, membaca, mengubah, dan menghapus insiden uji | HTTP 201, 200, 200, dan 204. [Log pengujian HTTP dan SQL](B1-contract.log) |
+| Melewati atau membalik urutan status | HTTP 409. Setelah perubahan ditolak, data awal tetap terbaca. |
+| Input salah dan ID yang sudah dihapus | HTTP 400 untuk input salah, 404 untuk PATCH dan DELETE sesudah penghapusan. |
+
+## Mengulang B1
+
+Gunakan Docker Engine dengan Compose v2 dan Python 3. Dari root repo, tentukan `OSSA_B1_DB_PASSWORD` di shell yang sama. Simpan nilainya secara lokal untuk menjalankan ulang database dengan volume yang sama. Contoh untuk volume baru di PowerShell:
+
+```powershell
+$env:OSSA_B1_DB_PASSWORD = python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Di Bash atau WSL:
+
+```sh
+export OSSA_B1_DB_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+```
+
+1. Bangun image dan nyalakan database.
+
+   ```sh
+   docker compose -f track_b/compose.yaml build api
+   docker compose -f track_b/compose.yaml up -d --wait db
+   ```
+
+2. Buat tabel `incidents`, isi sampel yang belum ada, lalu nyalakan API. Seed bisa diulang dan mempertahankan perubahan pada baris yang sudah ada.
+
+   ```sh
+   docker compose -f track_b/compose.yaml run --rm api python -m track_b.seed
+   docker compose -f track_b/compose.yaml up -d --wait api
+   ```
+
+3. Jalankan pemeriksaan. Gunakan `python3` jika itu nama interpreter di sistem Anda. Pemeriksaan mengharapkan kedua sampel dalam kondisi awal pada database uji B1. Ia membuat dan menghapus satu kasus fiktif baru, lalu membandingkan ID dari HTTP dan klien MySQL.
+
+   ```sh
+   python track_b/verify_b1.py
+   ```
+
+   Hasil lulus menampilkan dua ID yang cocok dan `OK`. API tersedia di `http://127.0.0.1:8011/incidents`. MySQL hanya tersedia di jaringan internal Compose.
+
+4. Hentikan container sesudah demo. Perintah ini menyimpan volume data.
+
+   ```sh
+   docker compose -f track_b/compose.yaml down
+   ```
