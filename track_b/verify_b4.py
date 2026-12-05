@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import time
+from urllib.error import URLError
 
 from track_b.verify_b1 import URL, request
 
@@ -124,12 +125,45 @@ def verify_recovery(api, reporting, restart, recreate, *, db=None):
             raise RuntimeError("Incident data or triage counts changed after the container was recreated")
     finally:
         if needs_restart:
-            run(restart)
+            original = run(["docker", "container", "ls", "-aq", "--no-trunc", "--filter", f"id={api_before}"])
+            if original == api_before:
+                run(["docker", "start", api_before])
+            else:
+                run(restart)
+            wait_for_api()
         call("DELETE", probe_path, 204)
 
     if recovered_report() != baseline:
         raise RuntimeError("Reporting did not return to its baseline after probe cleanup")
     print("PASS: same image, new API container, incidents persisted, and Reporting recovered from HTTP 503", flush=True)
+
+
+def wait_for_api():
+    deadline = time.monotonic() + 25
+    while True:
+        try:
+            status, _ = request("GET", "/incidents")
+            if status == 200:
+                return
+        except URLError:
+            pass
+        if time.monotonic() >= deadline:
+            raise RuntimeError("The Incident API was unavailable after restarting")
+        time.sleep(1)
+
+
+def verify_ec2(network):
+    api = "ossa-track-b-api"
+    reporting = "ossa-track-b-reporting"
+    inspect_networks = ["docker", "inspect", "--format", "{{json .NetworkSettings.Networks}}"]
+    api_network = json.loads(run([*inspect_networks, api])).get(network, {})
+    reporting_networks = json.loads(run([*inspect_networks, reporting]))
+    if "api" not in (api_network.get("Aliases") or []) or network not in reporting_networks:
+        raise RuntimeError(f"Expected both demo containers and the API alias on Docker network {network}")
+
+    reference = run(["docker", "inspect", "--format", "{{.Config.Image}}", api])
+    deploy = ["bash", str(EC2_RUNNER), reference, network]
+    verify_recovery(api, reporting, deploy, deploy)
 
 
 if __name__ == "__main__":
@@ -151,7 +185,4 @@ if __name__ == "__main__":
         )
     else:
         print(f"EC2 reporting network: {args.ec2}", flush=True)
-        api = "ossa-track-b-api"
-        reference = run(["docker", "inspect", "--format", "{{.Config.Image}}", api])
-        deploy = ["bash", str(EC2_RUNNER), reference, args.ec2]
-        verify_recovery(api, "ossa-track-b-reporting", deploy, deploy)
+        verify_ec2(args.ec2)

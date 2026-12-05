@@ -17,7 +17,7 @@ B2 menjalankan Incident API FastAPI di EC2 dengan RDS MySQL privat. Image dapat 
 
 Pastikan repository ECR privat `ossa-track-b-incident-api` tersedia. Pembuat rilis membutuhkan izin push ke repository. Role EC2 membutuhkan `ecr:GetAuthorizationToken` dan izin pada repository untuk `ecr:BatchGetImage`, `ecr:GetDownloadUrlForLayer`, serta `ecr:BatchCheckLayerAvailability`. [Izin push image](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html) · [Cara pull image ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html)
 
-Dari root checkout di mesin build dengan AWS CLI dan Docker, gunakan tag unik untuk setiap build. Dalam contoh ini, repository berada di akun yang sama dengan pembuat rilis.
+Dari root checkout di mesin build dengan AWS CLI dan Docker, gunakan tag unik untuk setiap build. Dalam contoh ini, repository berada di akun yang sama dengan pembuat rilis. Untuk menerbitkan ulang image yang sudah diuji lewat S3, setel `OSSA_RELEASE_ARCHIVE` ke path arsip, `OSSA_ARCHIVE_SHA256` dan `OSSA_RELEASE_IMAGE_ID` ke nilai yang dicatat saat verifikasi, serta `OSSA_LOCAL_IMAGE_TAG` ke tag di dalam arsip.
 
 ```bash
 set -euo pipefail
@@ -27,7 +27,15 @@ uri=$(aws ecr describe-repositories --region "$region" --repository-names "$repo
   --query 'repositories[0].repositoryUri' --output text)
 registry=${uri%%/*}
 tag="b2-$(git rev-parse --short=12 HEAD)-$(date -u +%Y%m%d%H%M%S)"
-docker build --platform linux/amd64 -f track_b/Dockerfile -t "$uri:$tag" .
+if [[ -n "${OSSA_RELEASE_ARCHIVE:-}" ]]; then
+  printf '%s  %s\n' "$OSSA_ARCHIVE_SHA256" "$OSSA_RELEASE_ARCHIVE" | sha256sum -c -
+  docker load -i "$OSSA_RELEASE_ARCHIVE"
+  loaded=$(docker image inspect "$OSSA_LOCAL_IMAGE_TAG" --format '{{.Id}} {{.Os}}/{{.Architecture}}')
+  [[ "$loaded" == "$OSSA_RELEASE_IMAGE_ID linux/amd64" ]]
+  docker tag "$OSSA_LOCAL_IMAGE_TAG" "$uri:$tag"
+else
+  docker build --platform linux/amd64 -f track_b/Dockerfile -t "$uri:$tag" .
+fi
 aws ecr get-login-password --region "$region" | docker login --username AWS --password-stdin "$registry"
 docker push "$uri:$tag"
 digest=$(aws ecr describe-images --region "$region" --repository-name "$repository" \
