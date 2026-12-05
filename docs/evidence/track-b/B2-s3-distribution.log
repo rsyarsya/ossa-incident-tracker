@@ -1,0 +1,29 @@
+Track B2 distribution from private S3 in AWS Academy us-east-1
+Release source commit 9b6e55498e3cf971f5924f55021e977bcd27b8b5
+Private ECR repositories: 0; ecr:CreateRepository: AccessDeniedException
+S3 object key: releases/9b6e554/ossa-incident-api-b4-9b6e554-linux-amd64.tar.gz
+S3 size 56082651 bytes; SSE-S3 AES256; all four S3 Public Access Block settings true
+EC2 distribution run at 2026-12-05 02:54:51 UTC
+EC2 instance profile identity: LabRole
+Release tag absent before download
+S3 GetObject as LabRole succeeded
+ossa-incident-api-b4-9b6e554-linux-amd64.tar.gz: OK
+08811cfc071e115c9ebf0b82f3a088482e3b21962fdfe5dbf4dff4549f7ae331  ossa-incident-api-b4-9b6e554-linux-amd64.tar.gz
+Loaded image: ossa-incident-api:b4-9b6e554
+Loaded sha256:425347c7dd5dfe1749154fbbd53c4c69cfd569fce6617ea370c48729b612b486 linux/amd64
+source.tar.gz: OK
+611dcea821a3b8d6ac42a75221358710a6cd0e94c7a12d1233dace6df708c317
+RDS MySQL version 8.4.9; status available; PubliclyAccessible=false; StorageEncrypted=true
+RDS subnet group: two private subnets in distinct AZs; route table has local routes only
+EC2 security group has zero inbound rules; RDS ingress is TCP 3306 only from the EC2 security group
+GET /incidents -> HTTP 200
+HTTP IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+MySQL IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+TLS cipher TLS_AES_256_GCM_SHA384
+Container reference ossa-incident-api:b4-9b6e554 | image ID sha256:425347c7dd5dfe1749154fbbd53c4c69cfd569fce6617ea370c48729b612b486
+PASS: API reads both sample IDs from the private MySQL database
+SSM Run Command status Success, response code 0

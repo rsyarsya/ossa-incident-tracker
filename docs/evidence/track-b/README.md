@@ -57,6 +57,8 @@ Pada 4 Desember 2026, container FastAPI yang dibangun di EC2 mengembalikan HTTP 
 
 Sesi Cloud Foundations dapat meminta token ECR, tetapi berisi nol repository privat dan AWS menolak `ecr:CreateRepository`. Uji push dan pull berdasarkan digest memerlukan repository privat yang tersedia dengan akses push untuk pembuat rilis dan akses pull untuk role EC2. [Panduan deployment Track B2](../../track-b-deployment.md)
 
+Pada 5 Desember 2026, EC2 mengunduh arsip rilis `9b6e554` dari bucket S3 privat dengan `LabRole`. SHA-256 arsip dan ID image Docker cocok setelah `docker load`. S3 mengaktifkan keempat pengaturan Public Access Block dan menyimpan objek dengan SSE-S3. API dan query SQL lewat TLS mengembalikan kedua UUID yang sama dari RDS terenkripsi pada dua subnet privat. Registry ECR masih berisi nol repositori privat dan `ecr:CreateRepository` kembali ditolak. [Log distribusi S3 dan verifikasi RDS](B2-s3-distribution.log)
+
 ## Track B3 · Triage Reporting lokal
 
 Triage Reporting berjalan sebagai service kedua di Docker Compose. Endpoint `GET /reports/triage` membaca `GET /incidents` melalui jaringan Docker dan menghitung ulang kasus `new` serta `investigating` setiap kali diminta. Respons memuat `totalOpen` dan `bySeverity` dengan empat kategori termasuk `unassessed`. Service berjalan pada `127.0.0.1:8012` dan Incident API pada `127.0.0.1:8011`. [Log pengujian kedua container](B3-contract.log)
@@ -96,3 +98,5 @@ python -m track_b.verify_b4 --project ossa-b3-demo
 Pemeriksaan lokal lulus ketika Reporting memberi HTTP `503` selama API berhenti, kembali ke HTTP `200` setelah API pulih, dan mengembalikan hitungan yang sama dengan tahap sebelum gangguan. Compose menjalankan API dari image yang sudah tersedia. Untuk memakai image dari ECR di Compose, tarik image berdasarkan digest, setel `OSSA_INCIDENT_IMAGE` ke referensi `repository@sha256:…`, lalu jalankan service API dengan `--no-build` dan gunakan nilai yang sama pada saat pengujian.
 
 Pada 4 Desember 2026, skenario yang sama lulus di EC2 dengan RDS MySQL privat. ID container API berubah dan ID image tetap sama. Reporting memberi `503` selama API berhenti, lalu kembali ke `200` dengan hitungan yang sama. Query SQL lewat TLS mengembalikan ID sampel yang sama sebelum dan sesudah pengujian. Image Incident API pada pengujian ini dibangun di EC2 karena sesi lab berisi nol repository ECR privat. Verifikasi asal image berdasarkan digest ECR masih terbuka. [Log pemulihan EC2](B4-ec2-recovery.log) · [Panduan deployment](../../track-b-deployment.md#uji-pemulihan-b4-di-ec2)
+
+Pada 5 Desember 2026, uji B4 diulang dengan image yang dimuat dari S3. Container API dibuat ulang dengan ID container baru dan ID image yang sama. Reporting merespons `200 → 503 → 200`. Ketiga insiden dan hitungan triase sama sebelum dan sesudah pemulihan. Setelah probe fiktif dihapus, API dan SQL via TLS kembali menampilkan kedua UUID sampel. [Log pemulihan dari image S3](B4-s3-ec2-recovery.log)
