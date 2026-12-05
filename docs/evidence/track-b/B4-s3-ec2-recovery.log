@@ -1,0 +1,44 @@
+Track B4 recovery on EC2 with RDS private, from Incident API image loaded via S3
+Release source commit 9b6e55498e3cf971f5924f55021e977bcd27b8b5
+EC2 recovery run at 2026-12-05 02:55:16 UTC
+GET /incidents -> HTTP 200
+HTTP IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+MySQL IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+TLS cipher TLS_AES_256_GCM_SHA384
+Container reference ossa-incident-api:b4-9b6e554 | image ID sha256:425347c7dd5dfe1749154fbbd53c4c69cfd569fce6617ea370c48729b612b486
+PASS: API reads both sample IDs from the private MySQL database
+EC2 reporting network: ossa-track-b-reporting
+API before: 611dcea821a3b8d6ac42a75221358710a6cd0e94c7a12d1233dace6df708c317
+API image: ossa-incident-api:b4-9b6e554 (sha256:425347c7dd5dfe1749154fbbd53c4c69cfd569fce6617ea370c48729b612b486)
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+POST http://127.0.0.1:8011/incidents -> HTTP 201
+PATCH http://127.0.0.1:8011/incidents/36a712e1-025a-4a80-b965-090992fc9708 -> HTTP 200
+GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+{"phase": "before", "incidents": [{"id": "00000000-0000-4000-8000-000000000001", "status": "new", "severity": "unassessed"}, {"id": "00000000-0000-4000-8000-000000000002", "status": "new", "severity": "unassessed"}, {"id": "36a712e1-025a-4a80-b965-090992fc9708", "status": "investigating", "severity": "high"}], "triage": {"totalOpen": 3, "bySeverity": {"unassessed": 2, "high": 1, "low": 0, "medium": 0}}}
+GET http://127.0.0.1:8012/reports/triage -> HTTP 503
+{"phase": "offline", "response": {"detail": "Incident API unavailable"}}
+API after: 1e06d108c168604656e042a0ab5ab0d314d986fb88b673fb4df4d5c95456b052
+API image after: sha256:425347c7dd5dfe1749154fbbd53c4c69cfd569fce6617ea370c48729b612b486 ossa-incident-api:b4-9b6e554
+GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+{"phase": "after", "incidents": [{"id": "00000000-0000-4000-8000-000000000001", "status": "new", "severity": "unassessed"}, {"id": "00000000-0000-4000-8000-000000000002", "status": "new", "severity": "unassessed"}, {"id": "36a712e1-025a-4a80-b965-090992fc9708", "status": "investigating", "severity": "high"}], "triage": {"totalOpen": 3, "bySeverity": {"unassessed": 2, "high": 1, "low": 0, "medium": 0}}}
+DELETE http://127.0.0.1:8011/incidents/36a712e1-025a-4a80-b965-090992fc9708 -> HTTP 204
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+PASS: same image, new API container, incidents persisted, and Reporting recovered from HTTP 503
+GET /incidents -> HTTP 200
+HTTP IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+MySQL IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+TLS cipher TLS_AES_256_GCM_SHA384
+Container reference ossa-incident-api:b4-9b6e554 | image ID sha256:425347c7dd5dfe1749154fbbd53c4c69cfd569fce6617ea370c48729b612b486
+PASS: API reads both sample IDs from the private MySQL database
+EC2_B2_B4_COMPLETE
+SSM Run Command status Success, response code 0

@@ -1,0 +1,107 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 640B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 651B 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.12-slim
+#4 DONE 0.0s
+
+#5 [2/7] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 11.54kB 0.2s done
+#6 DONE 0.2s
+
+#7 [3/7] COPY track_b/requirements.txt .
+#7 DONE 0.1s
+
+#8 [4/7] RUN pip install --no-cache-dir --root-user-action=ignore -r requirements.txt
+#8 1.982 Collecting fastapi==0.165.1 (from -r requirements.txt (line 1))
+#8 2.201   Downloading fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+#8 2.321 Collecting uvicorn==0.55.0 (from -r requirements.txt (line 2))
+#8 2.355   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#8 2.443 Collecting PyMySQL==1.2.4 (from PyMySQL[rsa]==1.2.4->-r requirements.txt (line 3))
+#8 2.494   Downloading pymysql-1.2.4-py3-none-any.whl.metadata (4.2 kB)
+#8 2.583 Collecting starlette>=1.6.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 2.619   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#8 2.710 Collecting anyio>=4.1.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 2.743   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 2.950 Collecting pydantic>=2.9.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 2.983   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 3.128 Collecting typing-extensions>=4.8.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 3.183   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 3.244 Collecting typing-inspection>=0.4.2 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 3.310   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 3.381 Collecting annotated-doc>=0.0.2 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 3.422   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#8 3.518 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.165.1->-r requirements.txt (line 1))
+#8 3.563   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#8 3.627 Collecting click>=7.0 (from uvicorn==0.55.0->-r requirements.txt (line 2))
+#8 3.678   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 3.738 Collecting h11>=0.8 (from uvicorn==0.55.0->-r requirements.txt (line 2))
+#8 3.790   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 4.035 Collecting cryptography>=46.0.7 (from PyMySQL[rsa]==1.2.4->-r requirements.txt (line 3))
+#8 4.084   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#8 4.154 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi==0.165.1->-r requirements.txt (line 1))
+#8 4.197   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#8 4.381 Collecting cffi>=2.0.0 (from cryptography>=46.0.7->PyMySQL[rsa]==1.2.4->-r requirements.txt (line 3))
+#8 4.437   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#8 4.532 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.165.1->-r requirements.txt (line 1))
+#8 4.570   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 5.294 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.165.1->-r requirements.txt (line 1))
+#8 5.329   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#8 5.420 Collecting pycparser (from cffi>=2.0.0->cryptography>=46.0.7->PyMySQL[rsa]==1.2.4->-r requirements.txt (line 3))
+#8 5.459   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#8 5.516 Downloading fastapi-0.165.1-py3-none-any.whl (159 kB)
+#8 5.575 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#8 5.626 Downloading pymysql-1.2.4-py3-none-any.whl (46 kB)
+#8 5.675 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#8 5.725 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 5.774 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 5.824 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#8 6.214    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 12.8 MB/s eta 0:00:00
+#8 6.272 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 6.330 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#8 6.407 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 6.499 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 6.695    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 17.5 MB/s eta 0:00:00
+#8 6.727 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#8 6.773 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 6.818 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 6.866 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 6.913 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#8 6.974 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#8 7.024 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#8 7.122 Installing collected packages: typing-extensions, PyMySQL, pycparser, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, cffi, anyio, starlette, pydantic, cryptography, fastapi
+#8 8.568 Successfully installed PyMySQL-1.2.4 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 cffi-2.1.1 click-8.5.1 cryptography-51.0.1 fastapi-0.165.1 h11-0.16.0 idna-3.21 opentelemetry-api-1.45.3 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#8 8.795
+#8 8.795 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#8 8.795 [notice] To update, run: pip install --upgrade pip
+#8 DONE 9.0s
+
+#9 [5/7] COPY handler.py .
+#9 DONE 0.1s
+
+#10 [6/7] COPY samples/ samples/
+#10 DONE 0.1s
+
+#11 [7/7] COPY track_b/app.py track_b/db.py track_b/seed.py track_b/schema.sql track_b/
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.3s done
+#12 writing image sha256:9431ab1a3cfdcb9b3a19ca16e495cefb25c0ac250b62f0ffab0f51382d5fbe32 done
+#12 naming to docker.io/library/ossa-incident-api:b1 0.0s done
+#12 DONE 0.4s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ ossa-incident-api:b1  Built

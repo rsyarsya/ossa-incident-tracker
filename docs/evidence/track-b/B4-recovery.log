@@ -1,0 +1,26 @@
+Fri Dec  4 16:22:29 UTC 2026
+Compose project: ossa-b3-demo
+API before: c572d3b58e275c5653b3e267129de8a1e9f23e7f922fe6658df977e280349598
+API image: ossa-incident-api:b1 (sha256:d78fff5db36bcb1341e3f6592e359bac97495d9721baf7ea12f9a21376c74308)
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+POST http://127.0.0.1:8011/incidents -> HTTP 201
+PATCH http://127.0.0.1:8011/incidents/b7b0a133-de00-45f7-8561-9e6e470e23b2 -> HTTP 200
+GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+{"phase": "before", "incidents": [{"id": "00000000-0000-4000-8000-000000000001", "status": "resolved", "severity": "high"}, {"id": "00000000-0000-4000-8000-000000000002", "status": "new", "severity": "unassessed"}, {"id": "b7b0a133-de00-45f7-8561-9e6e470e23b2", "status": "investigating", "severity": "high"}], "triage": {"totalOpen": 2, "bySeverity": {"unassessed": 1, "high": 1, "low": 0, "medium": 0}}}
+GET http://127.0.0.1:8012/reports/triage -> HTTP 503
+{"phase": "offline", "response": {"detail": "Incident API unavailable"}}
+ Container ossa-b3-demo-api-1  Recreate
+ Container ossa-b3-demo-api-1  Recreated
+ Container ossa-b3-demo-api-1  Starting
+ Container ossa-b3-demo-api-1  Started
+ Container ossa-b3-demo-api-1  Waiting
+ Container ossa-b3-demo-api-1  Healthy
+API after: 6f51d1e1a390aacaea15e5cd783f164d8c687744feb8fa375ab7834e43e3574e
+API image after: sha256:d78fff5db36bcb1341e3f6592e359bac97495d9721baf7ea12f9a21376c74308 ossa-incident-api:b1
+GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+{"phase": "after", "incidents": [{"id": "00000000-0000-4000-8000-000000000001", "status": "resolved", "severity": "high"}, {"id": "00000000-0000-4000-8000-000000000002", "status": "new", "severity": "unassessed"}, {"id": "b7b0a133-de00-45f7-8561-9e6e470e23b2", "status": "investigating", "severity": "high"}], "triage": {"totalOpen": 2, "bySeverity": {"unassessed": 1, "high": 1, "low": 0, "medium": 0}}}
+DELETE http://127.0.0.1:8011/incidents/b7b0a133-de00-45f7-8561-9e6e470e23b2 -> HTTP 204
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+PASS: same image, new API container, incidents persisted, and Reporting recovered from HTTP 503

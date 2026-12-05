@@ -1,0 +1,63 @@
+name: ossa-b1
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: ossa_track_b
+      MYSQL_USER: incident_api
+      MYSQL_PASSWORD: ${OSSA_B1_DB_PASSWORD:?Set a password for the local B1 database}
+    volumes:
+      - incidents:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 4s
+      retries: 40
+  api:
+    image: ${OSSA_INCIDENT_IMAGE:-ossa-incident-api:b1}
+    build:
+      context: ..
+      dockerfile: track_b/Dockerfile
+    networks:
+      - default
+      - reporting
+    environment:
+      OSSA_DB_HOST: db
+      OSSA_DB_NAME: ossa_track_b
+      OSSA_DB_USER: incident_api
+      OSSA_DB_PASSWORD: ${OSSA_B1_DB_PASSWORD:?Set a password for the local B1 database}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8011:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/incidents', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  reporting:
+    image: ossa-triage-reporting:b3
+    build:
+      context: ..
+      dockerfile: track_b/Dockerfile
+      target: reporting
+    environment:
+      OSSA_INCIDENT_API_URL: http://api:8000/incidents
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - reporting
+    ports:
+      - "127.0.0.1:8012:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/reports/triage', timeout=4).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+networks:
+  reporting: {}
+volumes:
+  incidents:

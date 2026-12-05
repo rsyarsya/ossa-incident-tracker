@@ -1,0 +1,54 @@
+Track B4 | AWS Academy us-east-1
+Fri Dec  4 04:24:55 PM UTC 2026
+API image provenance: built on EC2 for B2
+Private ECR repositories in this session: 0
+RDS identifier / state / public access / storage encryption / MySQL version
+ossa-track-b-mysql	available	False	True	8.4.9
+Source archive SHA-256
+a06e874b343b804d6244c394cba05af51058b4369b009f6e78b754e334eb93ec
+SSM status: Success
+source.tar.gz: OK
+Fri Dec  4 16:23:52 UTC 2026
+GET /incidents -> HTTP 200
+HTTP IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+MySQL IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+TLS cipher TLS_AES_256_GCM_SHA384
+Container reference ossa-incident-api:b2-lab | image ID sha256:ec32f2a5cd3b329278a170d6f8b55f88f2bc98fab78df0cfa215693fd2c089bc
+PASS: API reads both sample IDs from the private MySQL database
+Reporting image sha256:b6ec2b2d396b47a64fcd8d5bdea792bbe077588a7930d80b332ebccaf9be9b7d
+dd864c5a4ebf7d4a7823368d3f3a0ad61c4834dc0f4c8a165ea6452d6416ce92
+EC2 reporting network: ossa-track-b-reporting
+API before: a497f5b2c88442d5012b3d36868be7328040d110991771c68cb6a305cfde0ed0
+API image: ossa-incident-api:b2-lab (sha256:ec32f2a5cd3b329278a170d6f8b55f88f2bc98fab78df0cfa215693fd2c089bc)
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+POST http://127.0.0.1:8011/incidents -> HTTP 201
+PATCH http://127.0.0.1:8011/incidents/baa73646-3100-4493-90e6-599690887c7e -> HTTP 200
+GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+{"phase": "before", "incidents": [{"id": "00000000-0000-4000-8000-000000000001", "status": "new", "severity": "unassessed"}, {"id": "00000000-0000-4000-8000-000000000002", "status": "new", "severity": "unassessed"}, {"id": "baa73646-3100-4493-90e6-599690887c7e", "status": "investigating", "severity": "high"}], "triage": {"totalOpen": 3, "bySeverity": {"unassessed": 2, "high": 1, "low": 0, "medium": 0}}}
+GET http://127.0.0.1:8012/reports/triage -> HTTP 503
+{"phase": "offline", "response": {"detail": "Incident API unavailable"}}
+API after: bef44b7cdbbfd3d07879d7e838bbad5dbd40fbea1e7dcdae97cb4068a6461f52
+API image after: sha256:ec32f2a5cd3b329278a170d6f8b55f88f2bc98fab78df0cfa215693fd2c089bc ossa-incident-api:b2-lab
+GET http://127.0.0.1:8011/incidents -> HTTP 200
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+{"phase": "after", "incidents": [{"id": "00000000-0000-4000-8000-000000000001", "status": "new", "severity": "unassessed"}, {"id": "00000000-0000-4000-8000-000000000002", "status": "new", "severity": "unassessed"}, {"id": "baa73646-3100-4493-90e6-599690887c7e", "status": "investigating", "severity": "high"}], "triage": {"totalOpen": 3, "bySeverity": {"unassessed": 2, "high": 1, "low": 0, "medium": 0}}}
+DELETE http://127.0.0.1:8011/incidents/baa73646-3100-4493-90e6-599690887c7e -> HTTP 204
+GET http://127.0.0.1:8012/reports/triage -> HTTP 200
+PASS: same image, new API container, incidents persisted, and Reporting recovered from HTTP 503
+GET /incidents -> HTTP 200
+HTTP IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+MySQL IDs
+00000000-0000-4000-8000-000000000001
+00000000-0000-4000-8000-000000000002
+TLS cipher TLS_AES_256_GCM_SHA384
+Container reference ossa-incident-api:b2-lab | image ID sha256:ec32f2a5cd3b329278a170d6f8b55f88f2bc98fab78df0cfa215693fd2c089bc
+PASS: API reads both sample IDs from the private MySQL database
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
