@@ -1,4 +1,16 @@
-# Bukti pengujian OSSA Track C
+# Bukti pengujian OSSA
+
+Pengujian memakai data fiktif di AWS Academy Cloud Foundations, region `us-east-1`. Portal Track C terintegrasi dengan Track A pada pengujian tugas. Track B memakai sesi lab dan database tersendiri.
+
+| Track | Bukti akhir | Tanggal |
+| --- | --- | --- |
+| **C · Portal dan API insiden** | [CRUD, akses peran, lampiran, SNS, dan audit](final-track-c.md) | 3 Desember 2026 |
+| **A · Tugas dan riwayat** | [Integrasi portal IT, persistensi, dan pemulihan](track-a/README.md) | 4 Desember 2026 |
+| **B · Incident API dan Reporting** | [B1–B4, distribusi image lewat S3, dan pemulihan di EC2](track-b/README.md) | 4–5 Desember 2026 |
+
+[Diagram AWS final](../diagrams/ossa-final-aws-architecture.png) · [Bukti Week 14 Track C](week14-track-c.md)
+
+## Demo awal Track C
 
 Demo dijalankan pada 26 November 2026 di sandbox AWS Academy Cloud Foundations, region `us-east-1`. Fungsi `ossa-list-incidents` membaca dua objek JSON yang berisi data fiktif.
 

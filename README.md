@@ -5,81 +5,77 @@
   </picture>
 </p>
 
-<h1 align="center">Corporate Security Incident Tracker</h1>
+# OSSA — Corporate Security Incident Tracker
 
-<p align="center">Proyek Komputasi Awan Week 14 di AWS Academy</p>
+Proyek Komputasi Awan di AWS Academy Cloud Foundations. OSSA membantu pelapor mengirim insiden keamanan dan membantu tim IT melakukan triase, menindaklanjuti tugas, serta meninjau riwayat perubahan. Implementasi Track A, B, dan C telah diuji dalam sesi AWS Academy di `us-east-1` hingga 5 Desember 2026.
 
-<p align="center">
-  <a href="#arsitektur">Arsitektur</a>&emsp;
-  <a href="#bukti-pengujian-aws">Bukti AWS</a>&emsp;
-  <a href="#kontrak-api">Kontrak API</a>&emsp;
-  <a href="#menjalankan-tes">Tes lokal</a>&emsp;
-  <a href="docs/deployment.md">Panduan deployment</a>
-</p>
+[Arsitektur](#arsitektur-aws) · [Bukti pengujian](#bukti-pengujian-aws) · [Menjalankan proyek](#menjalankan-proyek) · [Struktur repositori](#struktur-repositori)
 
-OSSA dirancang untuk membantu tim keamanan mencatat dan menindaklanjuti insiden lintas departemen. Pelapor masuk dengan akun sendiri, mengisi laporan, lalu memilih kategori. Aplikasi menetapkan departemen dari akun pelapor. Analis menggunakan laporan tersebut untuk menetapkan tingkat keparahan, penanggung jawab, dan status kasus.
+## Alur penggunaan
 
-Demo **Track C** memverifikasi pembuatan, pembacaan, perubahan status, dan penghapusan insiden fiktif melalui AWS Lambda dan Amazon S3 di sandbox AWS Academy Cloud Foundations.
+1. Pelapor masuk ke `/lapor` dan mengirim laporan. Portal menentukan departemen dari akun pelapor dan memberikan nomor referensi. Pelapor dapat menyertakan satu lampiran PNG atau JPEG hingga 5 MB.
+2. Tim IT membuka antrean di `/tim-it`, meninjau lampiran, lalu menetapkan tingkat keparahan, penanggung jawab, dan status insiden. Status bergerak dari `new` ke `investigating`, lalu `resolved`.
+3. Tim IT membuat tugas tindak lanjut dan melihat riwayat statusnya. Insiden dengan tugas terbuka belum bisa ditutup. Tindakan **Hapus** pada tugas memindahkannya ke **Arsip** dan mempertahankan detail serta riwayat. Untuk tugas duplikat yang masih terbuka, petugas mengisi alasan pembatalan sebelum mengarsipkannya.
 
-## Arsitektur
+## Arsitektur AWS
 
-CloudFront menyediakan endpoint HTTPS dan meneruskan permintaan ke Lambda gateway web `ossa-track-c-web-demo`. Gateway menampilkan portal `/lapor` dan `/tim-it`, memeriksa sesi dan peran akun, lalu menandatangani panggilan API dengan SigV4. REST API berjalan pada Lambda `ossa-list-incidents` dengan Function URL `AWS_IAM`.
+[![Diagram arsitektur final OSSA di AWS untuk Track A, B, dan C](docs/diagrams/ossa-final-aws-architecture.png)](docs/diagrams/ossa-final-aws-architecture.png)
 
-Kedua Lambda berjalan di `us-east-1` dan memakai `LabRole` dari sandbox. Lambda API menyimpan satu objek JSON per insiden pada prefix `incidents/` di bucket S3 privat. CloudWatch Logs mencatat invokasi kedua fungsi. Pengujian dari CloudShell dapat langsung memanggil Function URL API dengan SigV4.
-
-Diagram berikut menunjukkan arsitektur rilis final, termasuk akses lampiran, SNS, dan audit objek.
-
-[![Arsitektur serverless Track C dan hubungan IAM pada OSSA](docs/diagrams/track-c-final.png)](docs/diagrams/track-c-final.png)
+| Track | Implementasi yang diuji |
+| --- | --- |
+| **C · Portal dan API insiden** | CloudFront meneruskan HTTPS ke Lambda gateway. Gateway memeriksa sesi dan peran, lalu memanggil Function URL API insiden dengan SigV4 dan `AWS_IAM`. API menyimpan data insiden di S3 privat. Browser memakai akses sementara untuk upload dan preview IT. Gateway memvalidasi dan mengodekan ulang gambar, S3 mengirim event `ready/` ke SNS, CloudTrail mencatat aktivitas objek lampiran, dan CloudWatch menampung log Lambda. |
+| **A · Tugas, Arsip, dan riwayat** | Gateway Track C memanggil Lambda bridge melalui invokasi bertanda tangan. Bridge mengakses API tugas di IP privat EC2 melalui TCP 8000. API menyimpan tugas dan riwayat di RDS MySQL privat dengan TLS. Security group EC2 hanya menerima port aplikasi dari SG bridge, dan SG RDS hanya menerima TCP 3306 dari SG EC2. |
+| **B · Incident API dan Triage Reporting** | Dua container Docker berjalan di satu EC2 pada sesi lab terpisah. Reporting mengambil insiden dari FastAPI melalui Docker bridge dan menghitung kasus terbuka per tingkat keparahan. FastAPI mengakses RDS MySQL privat melalui TLS. EC2 mengunduh image dari S3 privat, memverifikasi SHA-256, lalu menjalankan `docker load`. |
 
 ## Bukti pengujian AWS
 
-Demo awal dijalankan pada **26 November 2026**. Kedua ID pada respons cocok dengan nama file dan isi data contoh di repo. Uji CRUD berikutnya juga lulus dari CloudShell. [Hasil uji CRUD](docs/evidence/README.md#uji-crud)
-
-| Pemeriksaan | Hasil | Tangkapan layar |
+| Track | Hasil yang dibuktikan | Bukti |
 | --- | --- | --- |
-| Objek Amazon S3 | Dua file JSON tersedia di `incidents/` | [Daftar objek](docs/evidence/01-s3-objects.png) |
-| Tes fungsi Lambda | Handler mengembalikan status `200` dan kedua ID | [Respons Lambda](docs/evidence/02-lambda-test-200.png) |
-| Akses melalui Function URL | HTTP `200` dengan SigV4 dan HTTP `403` tanpa tanda tangan | [Output CloudShell](docs/evidence/03-function-url-auth.png) |
+| **C** | CRUD lewat portal, akses berdasarkan peran, upload dan preview lampiran, event SNS, serta audit objek S3. | [Rilis final Track C](docs/evidence/final-track-c.md) |
+| **A** | Integrasi di portal IT, Arsip dan riwayat status, penolakan penutupan saat masih ada tugas terbuka, serta data tetap tersedia setelah reboot EC2 dan pemulihan koneksi RDS. | [Bukti A1–A4](docs/evidence/track-a/README.md) |
+| **B** | Hasil API cocok dengan query SQL di RDS. Saat container API dihentikan dan dibuat ulang, respons Reporting berubah dari `200` ke `503` lalu kembali `200`, dengan data dan hasil triase tetap sama setelah pulih. | [Bukti B1–B4](docs/evidence/track-b/README.md) · [Log pemulihan di EC2](docs/evidence/track-b/B4-s3-ec2-recovery.log) |
 
-[Ringkasan bukti pengujian](docs/evidence/README.md) · [Bukti Week 14 dan hasil deploy ulang](docs/evidence/week14-track-c.md)
+**Batas izin AWS Academy.** AWS menolak `ecr:CreateRepository` karena kebijakan IAM berbasis identitas pada role lab tidak mengizinkan aksi tersebut. Uji distribusi Track B menggunakan arsip image di S3 privat dan memverifikasi checksum serta ID image setelah `docker load`. Verifikasi push dan pull berdasarkan digest ECR masih memerlukan repositori privat dengan izin yang sesuai. [Log penolakan ECR](docs/evidence/track-b/B2-aws.log#L4-L9) · [Log distribusi S3](docs/evidence/track-b/B2-s3-distribution.log)
 
-## Lampiran screenshot
+[Indeks bukti lengkap dan pengujian awal](docs/evidence/README.md)
 
-Pelapor dapat melampirkan satu PNG atau JPEG hingga 5 MB. Browser mengunggah langsung ke S3 privat dengan izin sementara. Lambda memvalidasi dan mengolah gambar, lalu akun IT dapat meminta preview berumur pendek. Percobaan ulang upload memakai nomor laporan yang sama. [Bukti rilis final](docs/evidence/final-track-c.md)
+## Menjalankan proyek
 
-## Kontrak API
+| Tujuan | Panduan |
+| --- | --- |
+| Menjalankan Incident API dan Reporting secara lokal dengan Docker Compose dan MySQL | [Track B · Demo lokal](docs/evidence/track-b/README.md#mengulang-b3) |
+| Menyiapkan portal, API insiden, dan lampiran di AWS Academy | [Deployment Track C](docs/deployment.md) |
+| Mengaktifkan tugas dan Arsip di portal IT | [Deployment Track A](docs/track-a-deployment.md) |
+| Menjalankan container, RDS, dan verifikasi pemulihan di EC2 | [Deployment Track B](docs/track-b-deployment.md) |
 
-| Endpoint | Fungsi | HTTP sukses | Status |
-| --- | --- | --- | --- |
-| `GET /incidents` | Mengembalikan daftar insiden dalam array `items` | `200` | Teruji di AWS Academy |
-| `POST /incidents` | Membuat laporan insiden | `201` | Teruji di AWS Academy |
-| `PATCH /incidents/{id}` | Memperbarui triase insiden | `200` | Teruji di AWS Academy |
-| `DELETE /incidents/{id}` | Menghapus insiden uji | `204` | Teruji di AWS Academy |
+Untuk tes lokal, jalankan dari root repo dengan Python 3.12 dalam virtual environment. Tes MySQL Track A berjalan ketika `OSSA_TEST_MYSQL=1` dan database uji sudah disiapkan sesuai panduan deployment.
 
-`POST` menerima `title`, `description`, `department`, dan `category`. `PATCH` menerima `severity`, `assignee`, atau `status`. Urutan status adalah `new`, `investigating`, lalu `resolved`. `POST` dan `PATCH` mengembalikan objek insiden, termasuk ID-nya.
-
-## Menjalankan tes
-
-Jalankan perintah ini dari root repo dengan Python 3.11 atau lebih baru.
-
-```bash
+```sh
+python -m pip install -r track_a/requirements.txt Pillow==12.2.0
 python -m unittest discover -s tests -v
 ```
 
-Tes memakai dua insiden fiktif dan tiruan klien S3. Untuk mengulang demo di sandbox AWS Academy, ikuti [panduan deployment](docs/deployment.md).
+Resource AWS Academy mengikuti masa berlaku sesi lab. Setelah deploy ulang, gunakan URL CloudFront dari distribusi pada sesi yang aktif.
 
-Untuk menjalankan Incident API Track B secara lokal dengan Docker dan MySQL, gunakan [panduan dan bukti B1](docs/evidence/track-b/README.md).
+## Kontrak inti API insiden
+
+| Endpoint Track C | Hasil |
+| --- | --- |
+| `GET /incidents` | `200` dengan daftar insiden di `items` |
+| `POST /incidents` | `201` dengan objek insiden baru |
+| `GET /incidents/{id}` | `200` dengan detail insiden |
+| `PATCH /incidents/{id}` | `200` dengan hasil perubahan triase atau status |
+| `DELETE /incidents/{id}` | `204` setelah penghapusan yang diizinkan |
+
+`POST` menerima `title`, `description`, `department`, dan `category`. `PATCH` menerima `severity`, `assignee`, atau `status`. Saat integrasi Track A aktif, gunakan portal IT untuk penutupan dan penghapusan insiden agar aturan tugas tetap berlaku. [Uji API](docs/deployment.md) · [Bukti kontrol penutupan](docs/evidence/track-a/aws-2026-12-04/A3-direct-guard.txt)
 
 ## Struktur repositori
 
 | Lokasi | Isi |
 | --- | --- |
-| [`handler.py`](handler.py) | Handler Lambda untuk API insiden |
-| [`demo_web/`](demo_web/) | Gateway autentikasi dan frontend portal pelapor serta tim IT |
-| [`samples/`](samples/) | Dua berkas JSON dengan data insiden fiktif |
-| [`tests/`](tests/) | Pengujian lokal handler |
-| [`docs/deployment.md`](docs/deployment.md) | Konfigurasi Lambda, S3, dan langkah uji dari CloudShell |
-
-## Siklus hidup sandbox
-
-Sandbox AWS Academy Cloud Foundations menghapus resource saat sesi berakhir. Simpan bukti di luar lab sebelum mengakhiri sesi. URL CloudFront dapat berubah saat deploy ulang. Gunakan alamat dari distribusi pada sesi yang sedang aktif.
+| [`handler.py`](handler.py) dan [`demo_web/`](demo_web/) | API insiden Lambda dan portal pelapor serta tim IT |
+| [`track_a/`](track_a/) | API tugas, bridge Lambda, migrasi MySQL, dan skrip deployment |
+| [`track_b/`](track_b/) | FastAPI, Triage Reporting, Docker Compose, dan skrip verifikasi |
+| [`scripts/`](scripts/) | Skrip pembuatan paket deployment portal dan Track A |
+| [`tests/`](tests/) dan [`samples/`](samples/) | Pengujian regresi dan data insiden fiktif |
+| [`docs/`](docs/) | Diagram, panduan deployment, dan bukti pengujian |
